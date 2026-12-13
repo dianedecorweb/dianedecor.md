@@ -15,6 +15,7 @@ import { slugify } from '@/lib/slug'
 
 const EMPTY = {
   title: '',
+  titleRu: '',
   slug: '',
   categorySlug: '',
   coverImage: '',
@@ -137,6 +138,23 @@ export default function ProjectForm({ project, categories, readOnly }) {
             Mirii la nunți, copilul la cumetrii. Apare sub poză, pe site.
           </FieldHint>
           <FieldError id="title-error">{errors.title}</FieldError>
+        </div>
+
+        <div className="md:col-span-2">
+          <FieldLabel htmlFor="titleRu" optional>
+            Numele în rusă
+          </FieldLabel>
+          <Input
+            {...field('titleRu')}
+            type="text"
+            lang="ru"
+            className="mt-2"
+            aria-describedby="titleRu-hint"
+          />
+          <FieldHint id="titleRu-hint">
+            Doar dacă numele se scrie altfel pe /ru. Gol: apare la fel ca în română.
+          </FieldHint>
+          <FieldError id="titleRu-error">{errors.titleRu}</FieldError>
         </div>
 
         <div>

@@ -363,6 +363,13 @@ for (const pathname of pages) {
   check('pagină inexistentă → 404', response.status === 404, `${response.status}`)
 }
 
+// Un proiect șters trebuie să dea 404 real, nu 200 cu noindex (cum dădea
+// când loading.js de la /portofoliu învelea și paginile de proiect).
+for (const pathname of ['/portofoliu/proiect-sters', '/ru/portofoliu/proiect-sters', '/portofoliu/categorie/nu-exista']) {
+  const response = await fetch(`${BASE}${pathname}`)
+  check(`${pathname} → 404`, response.status === 404, `${response.status}`)
+}
+
 {
   const response = await fetch(`${BASE}/portofoliu?categorie=nunti`, { redirect: 'manual' })
   check('filtrul vechi din URL redirecționează', response.status === 308, `${response.status}`)

@@ -27,10 +27,26 @@ export async function connect() {
     }
   }
 
-  const send = (method, params = {}) => {
+  // Fără limită de timp, o comandă rămasă fără răspuns (filă blocată,
+  // conexiune căzută) agăța tot scriptul în tăcere. Acum dă eroare clară.
+  socket.onclose = () => {
+    for (const { reject } of pending.values()) reject(new Error('conexiunea cu Chrome s-a închis'))
+    pending.clear()
+  }
+
+  const send = (method, params = {}, timeoutMs = 30000) => {
     const nextId = ++messageId
     socket.send(JSON.stringify({ id: nextId, method, params }))
-    return new Promise((resolve, reject) => pending.set(nextId, { resolve, reject }))
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        pending.delete(nextId)
+        reject(new Error(`${method} fără răspuns după ${timeoutMs / 1000}s`))
+      }, timeoutMs)
+      pending.set(nextId, {
+        resolve: (value) => (clearTimeout(timer), resolve(value)),
+        reject: (error) => (clearTimeout(timer), reject(error)),
+      })
+    })
   }
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))

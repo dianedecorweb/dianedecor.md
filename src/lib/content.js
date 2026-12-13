@@ -206,7 +206,7 @@ export const services = [
 
 export const projects = [
   {
-    title: 'Nuntă Ana & Roman',
+    title: 'Ana & Roman',
     slug: 'nunta-ana-roman-chisinau',
     clientNames: 'Ana & Roman',
     categorySlug: 'nunti',
@@ -222,7 +222,7 @@ export const projects = [
       'Ana și Roman ne-au adus o singură cerință clară: să nu arate ca o sală de nuntă standard. Sala avea tavan de peste cinci metri și pereți albi, așa că am lucrat pe verticală — arcadă înaltă la intrare și structuri suspendate deasupra prezidiului, ca spațiul de sus să nu rămână gol.\n\nPaleta a pornit de la rochiile domnișoarelor de onoare, în ton de cognac. Am completat cu ivoriu, crem și trei tipuri de verdeață, iar florile naturale le-am concentrat acolo unde se văd de aproape: prezidiu, mesele invitaților și buchetul miresei.\n\nPe mese am folosit sfeșnice joase, ca invitații să se vadă între ei peste masă, și numerotare scrisă de mână pe carton gros. Montajul a durat șapte ore, cu demontare în aceeași noapte.',
   },
   {
-    title: 'Nuntă Nicoleta & Dumitru',
+    title: 'Nicoleta & Dumitru',
     slug: 'nunta-nicoleta-dumitru-orhei',
     clientNames: 'Nicoleta & Dumitru',
     categorySlug: 'nunti',
@@ -238,7 +238,7 @@ export const projects = [
       'Sala din Orhei era mică și cu lumină caldă, așa că am renunțat la volume mari și am mizat pe densitate: multe lumânări, aranjamente joase și textile care să îmbrace pereții.\n\nPaleta a rămas într-o singură familie — muștar, teracotă și crem — fără niciun accent rece. Am folosit crizanteme, trandafiri de grădină și frunze de eucalipt, toate de sezon.\n\nZona de tort a fost singurul element vertical din sală, montată în fața unui panou textil, ca fotografiile din acel moment să aibă un fundal curat.',
   },
   {
-    title: 'Nuntă Cristina & Vlad',
+    title: 'Cristina & Vlad',
     slug: 'nunta-cristina-vlad-soroca',
     clientNames: 'Cristina & Vlad',
     categorySlug: 'nunti',
@@ -254,7 +254,7 @@ export const projects = [
       'La 210 invitați, coerența contează mai mult decât efectul. Am ales o paletă de doar două culori — alb și verde — și am repetat exact același aranjament pe toate cele 21 de mese, ca sala să se citească unitar din orice colț.\n\nPrezidiul a primit singura concentrare mare de flori, pe o lungime de patru metri, cu trandafiri albi, hortensii și eucalipt. În spate am montat un panou textil plisat, care a funcționat și ca fundal pentru fotografiile de grup.\n\nPhoto corner-ul l-am pus lângă intrare, nu în sală, ca invitații să îl folosească înainte de a se așeza la mese. A fost cea mai fotografiată zonă a serii.',
   },
   {
-    title: 'Cumetria lui Matei',
+    title: 'Matei',
     slug: 'cumetrie-matei-chisinau',
     clientNames: 'Familia Rusu',
     categorySlug: 'cumetrii',
@@ -270,7 +270,7 @@ export const projects = [
       'Familia Rusu voia ceva luminos, dar fără albastrul intens pe care îl vezi la majoritatea cumetriilor. Am mers pe bleu prăfuit, crem și alb, cu accente în lemn natural.\n\nZona foto a fost construită în jurul numelui copilului, din litere volumetrice de 70 cm, montate pe un fundal textil plisat, cu baloane mate în cascadă pe o singură parte, ca să rămână loc pentru oameni în cadru.\n\nPe mesele invitaților am pus aranjamente joase din lalele și frezii, iar la masa tortului o etajeră cu dulciuri în aceeași paletă. Totul a fost montat cu două ore înainte de sosirea invitaților.',
   },
   {
-    title: 'Cumetria Sofiei',
+    title: 'Sofia',
     slug: 'cumetrie-sofia-balti',
     clientNames: 'Familia Ciobanu',
     categorySlug: 'cumetrii',
@@ -286,7 +286,7 @@ export const projects = [
       'Restaurantul din Bălți avea mochetă roșie și pereți cu tapet cu model, deci decorul trebuia să creeze zonele lui proprii, izolate vizual de restul sălii.\n\nAm montat două panouri textile crem — unul pentru zona foto, unul în spatele candy bar-ului — care au tăiat complet fundalul existent. Paleta a fost piersică, crem și alb, cu verdeață puțină.\n\nCandy bar-ul l-am poziționat central, accesibil din două părți, pentru că la 90 de invitați o masă lipită de perete înseamnă coadă toată seara.',
   },
   {
-    title: 'Cerere în căsătorie — Diana & Andrei',
+    title: 'Diana & Andrei',
     slug: 'cerere-diana-andrei-chisinau',
     clientNames: 'Diana & Andrei',
     categorySlug: 'cerere-in-casatorie',
@@ -302,7 +302,7 @@ export const projects = [
       'Andrei a ales apartamentul lor, pentru că acolo se mutaseră împreună cu un an înainte. Am avut la dispoziție 90 de minute cât Diana era plecată.\n\nAm montat 120 de lumânări în suporturi de sticlă pe podea și pe balustrada terasei, litere LED pe peretele din fața intrării și un traseu de petale de la ușă până la terasă.\n\nAranjamentul floral a fost în tonuri de roșu prăfuit și crem, iar buchetul l-am lăsat pregătit lângă litere. Am plecat cu zece minute înainte să ajungă ea și ne-am întors a doua zi dimineață pentru strângere.',
   },
   {
-    title: 'Cerere pe terasa de la Rezina',
+    title: 'Elena & Ion',
     slug: 'cerere-terasa-rezina',
     clientNames: 'Elena & Ion',
     categorySlug: 'cerere-in-casatorie',
@@ -318,7 +318,7 @@ export const projects = [
       'Terasa era complet expusă vântului dinspre râu, așa că toate elementele au fost montate cu contragreutăți, iar lumânările le-am pus exclusiv în felinare închise.\n\nAm calculat montajul în funcție de ora apusului: decorul a fost gata cu 40 de minute înainte, ca lumina caldă să prindă aranjamentul în fotografii.\n\nStructura centrală a fost o arcadă circulară din metal, îmbrăcată cu verdeață și flori albe pe o singură treime, lăsând restul liber pentru priveliște.',
   },
   {
-    title: 'Aniversarea de 1 an a Emmei',
+    title: 'Emma',
     slug: 'aniversare-1-an-emma',
     clientNames: 'Familia Grosu',
     categorySlug: 'aniversari',
@@ -334,7 +334,7 @@ export const projects = [
       'Petrecerea a fost într-o grădină, la prânz, deci decorul trebuia să reziste la soare direct timp de patru ore fără să se decoloreze sau să se dezumfle.\n\nAm folosit baloane mate de calitate ridicată, montate în arcadă organică pe o structură metalică ancorată în pământ, și o cifră volumetrică de 100 cm îmbrăcată în același material.\n\nPaleta a fost roz prăfuit, crem și alb, cu verdeață naturală. Pe masa tortului am pus etajere joase, la înălțimea copiilor, ca să ajungă singuri la dulciuri.',
   },
   {
-    title: 'Aniversare 40 de ani — Victoria',
+    title: 'Victoria',
     slug: 'aniversare-40-de-ani-victoria',
     clientNames: null,
     categorySlug: 'aniversari',
@@ -350,7 +350,7 @@ export const projects = [
       'Victoria a cerut explicit să nu existe niciun balon și nicio cifră. Am construit decorul exclusiv din flori, lumânări și textile, într-o singură paletă: bordo profund, crem și auriu mat.\n\nMesele au primit aranjamente lungi, pe toată lungimea blatului, cu lumânări conice între ele. Nu am folosit fețe de masă colorate — doar in natural.\n\nSingurul element vertical a fost peretele din spatele mesei principale, îmbrăcat în textil plisat crem, cu aplicații florale la două înălțimi.',
   },
   {
-    title: 'Cununie în livadă, Orhei',
+    title: 'Alina & Sergiu',
     slug: 'cununie-livada-orhei',
     clientNames: 'Alina & Sergiu',
     categorySlug: 'cununie-in-aer-liber',
@@ -366,7 +366,7 @@ export const projects = [
       'Livada avea rânduri de meri la distanțe egale, așa că aleea ceremoniei a folosit un culoar natural deja existent — nu a trebuit să construim nimic ca să delimităm spațiul.\n\nArcada a fost din lemn brut, îmbrăcată cu verdeață și flori albe și crem doar pe colțuri, ca să nu concureze cu pomii din spate. Am ancorat-o cu țăruși, pentru că terenul era în pantă ușoară.\n\nAm montat 90 de scaune de lemn, fără huse, și am pus la capătul aleii o zonă de așteptare cu apă și umbrele, pentru că ceremonia a început la ora 17:00, când soarele încă bătea puternic.',
   },
   {
-    title: 'Cununie pe malul Nistrului',
+    title: 'Mihaela & Radu',
     slug: 'cununie-malul-nistrului-rezina',
     clientNames: 'Mihaela & Radu',
     categorySlug: 'cununie-in-aer-liber',
@@ -382,7 +382,7 @@ export const projects = [
       'Locul avea deja tot ce trebuia vizual — apa, malul înalt, cerul — deci decorul a fost intenționat minimal. Ideea a fost să încadrăm priveliștea, nu să o acoperim.\n\nArcada a fost o structură dreaptă din metal, cu două fâșii de voal alb prinse doar în partea de sus, astfel încât vântul să le miște fără să le rupă. Florile au fost concentrate la bază, în două aranjamente laterale.\n\nAleea a fost marcată cu felinare joase din sticlă, fără covor, pentru că terenul era iarbă tunsă și un covor ar fi arătat artificial.',
   },
   {
-    title: 'Decor de Crăciun, showroom Chișinău',
+    title: 'Showroom Chișinău',
     slug: 'craciun-showroom-chisinau',
     clientNames: null,
     categorySlug: 'decor-de-craciun',
@@ -398,7 +398,7 @@ export const projects = [
       'Showroom-ul funcționa în program normal, deci montajul s-a făcut noaptea, în două ture, ca dimineața spațiul să fie complet curat și funcțional.\n\nAm lucrat pe o paletă de verde profund, alb și alamă, fără roșu, ca decorul să nu intre în conflict cu produsele expuse. Bradul principal, de 3,5 metri, a fost pus la intrare, iar restul spațiului a primit doar accente: ghirlande pe casa de marcat și pe vitrine.\n\nDemontarea a fost inclusă în contract și s-a făcut pe 8 ianuarie, tot noaptea.',
   },
   {
-    title: 'Gală corporativă de iarnă',
+    title: 'Gală de iarnă',
     slug: 'corporate-gala-de-iarna-chisinau',
     clientNames: null,
     categorySlug: 'evenimente-corporative',
@@ -414,7 +414,7 @@ export const projects = [
       'Clientul avea o identitate vizuală strictă, cu două culori de brand. Am folosit exact acele două culori, fără să adăugăm nimic, și am construit contrastul din materiale: mat față de lucios, textil față de metal.\n\nZona de intrare a primit un perete de fotografiat de șase metri, cu logo repetat discret, iluminat lateral ca să nu apară reflexii în poze.\n\nPe scenă am montat un fundal cu volume geometrice și aranjamente florale la bază, dimensionate astfel încât să nu intre în cadrul camerelor de filmat.',
   },
   {
-    title: 'Lansare de brand, Bălți',
+    title: 'Lansare de brand',
     slug: 'corporate-lansare-brand-balti',
     clientNames: null,
     categorySlug: 'evenimente-corporative',

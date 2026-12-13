@@ -45,6 +45,7 @@ function localize(value, lang) {
 const projectCardSelect = {
   slug: true,
   title: true,
+  titleRu: true,
   coverImage: true,
   category: { select: { name: true, nameRu: true, slug: true } },
 }
@@ -156,7 +157,7 @@ export async function getProjectNeighbours(categorySlug, currentSlug, lang) {
       prisma.project.findMany({
         where: { published: true, category: { is: { slug: categorySlug, published: true } } },
         orderBy: { order: 'asc' },
-        select: { slug: true, title: true },
+        select: { slug: true, title: true, titleRu: true },
       }),
     () => {
       const publishedSlugs = fallback.categories

@@ -26,6 +26,7 @@ export default async function EditProjectPage({ params }) {
   const initial = {
     id: project.id,
     title: project.title,
+    titleRu: project.titleRu ?? '',
     slug: project.slug,
     categorySlug: project.categorySlug,
     coverImage: project.coverImage,
