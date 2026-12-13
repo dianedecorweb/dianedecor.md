@@ -1,18 +1,20 @@
-import { Phone } from 'lucide-react'
+import { Phone, Send } from 'lucide-react'
 
 import { InstagramIcon, ViberIcon, WhatsAppIcon } from '@/components/brand/SocialIcons'
 import { siteConfig } from '@/lib/site-config'
 
 /**
- * Cum se poate lua legătura cu studioul: un apel, apoi mesaj pe Instagram,
- * WhatsApp sau Viber. Aceeași listă în fereastra de la intrare, în butonul
- * flotant și pe pagina de contact. Textele vin din dicționar (`t.channels`).
+ * Cum se poate lua legătura cu studioul, în ordinea cerută de studio: un apel,
+ * mesaj pe Instagram, WhatsApp sau Viber și, la final, „Cere o ofertă" (cere
+ * cel mai mult de la vizitator). Aceeași listă în fereastra de la intrare, în
+ * butonul flotant și pe pagina de contact; acolo formularul e chiar pe pagină,
+ * deci fără `withOffer`. Textele vin din dicționar (`t.channels`).
  *
  * `ig.me/m/<user>` deschide direct conversația, nu profilul.
  */
 const instagramHandle = siteConfig.socials.instagram.replace(/\/+$/, '').split('/').pop()
 
-export const contactChannels = (t) => [
+export const contactChannels = (t, { withOffer = false } = {}) => [
   {
     key: 'phone',
     href: siteConfig.phoneHref,
@@ -48,4 +50,17 @@ export const contactChannels = (t) => [
     icon: ViberIcon,
     tone: 'bg-pastel-lilac hover:bg-pastel-lilac-deep',
   },
+  ...(withOffer
+    ? [
+        {
+          key: 'offer',
+          href: '/contact',
+          label: t.offer,
+          detail: t.offerDetail,
+          icon: Send,
+          tone: 'bg-pastel-sand hover:bg-pastel-sand-deep',
+          internal: true,
+        },
+      ]
+    : []),
 ]

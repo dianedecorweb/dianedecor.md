@@ -144,6 +144,8 @@ const ruClient = {
     instagram: 'Написать в Instagram',
     whatsapp: 'Написать в WhatsApp',
     viber: 'Написать в Viber',
+    offer: 'Запросить предложение',
+    offerDetail: 'Форма, отвечаем в тот же день',
     close: 'Закрыть',
   },
 

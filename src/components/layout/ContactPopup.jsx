@@ -85,7 +85,7 @@ export default function ContactPopup() {
         />
 
         <ul className="mt-6 flex flex-col gap-3">
-          {contactChannels(channels).map((channel) => {
+          {contactChannels(channels, { withOffer: true }).map((channel) => {
             const Icon = channel.icon
             return (
               <li key={channel.key}>

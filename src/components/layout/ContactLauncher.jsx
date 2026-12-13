@@ -62,7 +62,7 @@ export default function ContactLauncher() {
           </p>
 
           <ul className="flex flex-col gap-2">
-            {contactChannels(channels).map((channel) => {
+            {contactChannels(channels, { withOffer: true }).map((channel) => {
               const Icon = channel.icon
               return (
                 <li key={channel.key}>

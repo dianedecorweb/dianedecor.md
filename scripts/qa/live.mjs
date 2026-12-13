@@ -66,6 +66,7 @@ const popup = await ev(`(() => { const d = document.querySelector('[aria-labelle
 check(Array.isArray(popup), 'fereastra de la intrare apare', popup ? `${popup.length} butoane` : 'nu a apărut')
 if (popup) {
   check(popup.some(h => h.includes('wa.me')) && popup.some(h => h.startsWith('viber:')) && popup.some(h => h.includes('ig.me') || h.includes('instagram')), 'fereastra: Instagram, WhatsApp, Viber')
+  check(popup.at(-1)?.includes('/contact'), 'fereastra: „Cere o ofertă" la final', popup.at(-1))
 }
 
 await page.goto(`${BASE}/info`, 3000)

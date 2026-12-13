@@ -232,8 +232,8 @@ const order = await visitor.evaluate(
   `[...document.querySelectorAll('dialog.contact-popup a')].map((a) => a.getAttribute('href')).join(' ')`
 )
 report.check(
-  'ordinea: telefon, Instagram, WhatsApp, Viber',
-  order === 'tel:+37369216064 https://ig.me/m/dianedecor.md https://wa.me/37369216064 viber://chat?number=%2B37369216064',
+  'ordinea: telefon, Instagram, WhatsApp, Viber, ofertă la final',
+  order === 'tel:+37369216064 https://ig.me/m/dianedecor.md https://wa.me/37369216064 viber://chat?number=%2B37369216064 /contact?din=fereastra',
   order
 )
 

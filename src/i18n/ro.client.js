@@ -94,6 +94,8 @@ const roClient = {
     instagram: 'Scrie-ne în Instagram',
     whatsapp: 'Scrie-ne în WhatsApp',
     viber: 'Scrie-ne în Viber',
+    offer: 'Cere o ofertă',
+    offerDetail: 'Formular, răspundem în aceeași zi',
     close: 'Închide',
   },
 

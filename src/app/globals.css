@@ -30,6 +30,8 @@
   --color-pastel-mint-deep: #cbe6d6;
   --color-pastel-lilac: #e9e3f3;
   --color-pastel-lilac-deep: #ddd4ec;
+  --color-pastel-sand: #f3e9dc;
+  --color-pastel-sand-deep: #eadcc9;
 
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
