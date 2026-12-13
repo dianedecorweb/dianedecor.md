@@ -5,7 +5,7 @@ import { Link } from '@/i18n/client'
 const CARD_SIZES = '(min-width: 1024px) 25vw, 50vw'
 
 /** Poza și numele (mirii, copilul), fără alt text: așa a cerut studioul. */
-export default function ProjectCard({ project, t, priority = false, eager = false, sizes = CARD_SIZES }) {
+export default function ProjectCard({ project, t, eager = false, sizes = CARD_SIZES }) {
   return (
     <Link href={`/portofoliu/${project.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-line">
@@ -15,8 +15,7 @@ export default function ProjectCard({ project, t, priority = false, eager = fals
           fill
           sizes={sizes}
           quality={85}
-          priority={priority}
-          loading={priority || eager ? 'eager' : 'lazy'}
+          loading={eager ? 'eager' : 'lazy'}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>

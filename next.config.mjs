@@ -15,6 +15,10 @@ const nextConfig = {
     // 404 pentru adresele care nu ajung în nicio parte a aplicației: site-ul are
     // rădăcina sub [lang], panoul are propria rădăcină, deci nu există un layout comun.
     globalNotFound: true,
+    // CSS-ul (Tailwind, ~10 KB comprimat) vine în HTML, nu ca fișier separat.
+    // Măsurat pe 4G lent: fișierul sosea după fonturi, la 2,6-3,3s, și ținea
+    // pagina albă până atunci.
+    inlineCss: true,
   },
   images: {
     // quality={85} is used across the site; Next 16 only serves qualities listed here.

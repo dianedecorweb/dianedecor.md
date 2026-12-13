@@ -58,7 +58,7 @@ export default async function PortfolioPage({ params }) {
                 </Link>
               </h2>
               <div className="mt-8">
-                <ProjectGrid projects={items} t={t} priorityCount={index === 0 ? 1 : 0} />
+                <ProjectGrid projects={items} t={t} eagerCount={index === 0 ? 4 : 0} />
               </div>
             </section>
           ))}

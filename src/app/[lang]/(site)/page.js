@@ -31,7 +31,7 @@ export default async function HomePage({ params }) {
         <Section labelledBy="featured-title">
           <SectionHeading id="featured-title" title={t.portfolio.title} align="center" />
           <div className="mt-10">
-            <ProjectGrid projects={projects} t={t} priorityCount={0} />
+            <ProjectGrid projects={projects} t={t} eagerCount={0} />
           </div>
           <div className="mt-10 flex justify-center">
             <Button href="/portofoliu" variant="secondary">

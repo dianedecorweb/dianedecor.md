@@ -29,7 +29,9 @@ export default function Logo({ variant = 'dark', className }) {
       alt={siteConfig.name}
       width={Math.round(56 * RATIO)}
       height={56}
-      priority
+      // Doar logo-ul din antet e deasupra pliului; cel din subsol nu merită
+      // să ocupe banda la încărcare.
+      preload={variant !== 'light'}
       className={cn('site-logo h-10 w-auto sm:h-12', className)}
     />
   )
