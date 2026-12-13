@@ -30,14 +30,11 @@ const roClient = {
   nav: navigation,
 
   common: {
-    seeDetails: 'Vezi detalii',
-    priceOnRequest: 'Preț la cerere',
     all: 'Toate',
     home: 'Acasă',
     backHome: 'Înapoi la pagina principală',
     writeUs: 'Scrie-ne',
-    servicePhotoAlt: (title) => `Exemplu de ${title.toLowerCase()} realizat de DianeDecor`,
-    projectPhotoAlt: (title, location) => `Decor pentru ${title}${location ? `, ${location}` : ''}`,
+    projectPhotoAlt: (title) => `Decor DianeDecor — ${title}`,
   },
 
   testimonials: {
@@ -83,11 +80,9 @@ const roClient = {
     honeypot: 'Nu completa acest câmp',
     sending: 'Se trimite...',
     submit: 'Trimite cererea',
-    consent: 'Trimițând formularul ești de acord să te contactăm pe telefon sau email. Vezi',
-    consentLink: 'cum lucrăm',
+    consent: 'Trimițând formularul ești de acord să te contactăm pe telefon sau email.',
     successTitle: 'Cererea a fost trimisă',
     another: 'Trimite altă cerere',
-    rentalIntro: 'Aș vrea să închiriez:',
     eventTypes: Object.fromEntries(eventTypeOptions.map((option) => [option, option])),
     messages: formMessages,
   },
@@ -97,36 +92,11 @@ const roClient = {
     call: 'Sună-ne',
     callWithNumber: (phone) => `Sună-ne: ${phone}`,
     instagram: 'Scrie-ne în Instagram',
-    offer: 'Cere o ofertă',
-    offerDetail: 'Formular, răspundem în aceeași zi',
+    whatsapp: 'Scrie-ne în WhatsApp',
+    viber: 'Scrie-ne în Viber',
     close: 'Închide',
   },
 
-  popup: {
-    title: 'Decor pentru evenimente în Moldova',
-    text: 'Nunți, cumetrii, cereri în căsătorie și aniversări, în Chișinău și în toată țara. Spune-ne data și îți facem o propunere.',
-  },
-
-  rental: {
-    metaTitle: 'Chirie decor',
-    metaDescription:
-      'Arcade, suporturi, vaze și alte elemente de decor de închiriat pentru nunți, cumetrii și evenimente din Chișinău și toată Moldova. Alege ce îți trebuie și cere o ofertă.',
-    eyebrow: 'Chirie decor',
-    title: 'Decor de închiriat pentru evenimentul tău',
-    text: 'Alege ce îți trebuie, iar lista ajunge la noi odată cu cererea de ofertă. Livrăm, montăm și strângem după eveniment.',
-    emptyTitle: 'Catalogul se completează.',
-    emptyText: 'Până atunci, scrie-ne ce ai vrea să închiriezi și îți spunem ce avem disponibil.',
-    notFound: 'Nu găsești ce cauți?',
-    notFoundAfter: 'și îți spunem ce mai avem.',
-    add: 'Adaugă la cerere',
-    added: 'Adăugat la cerere',
-    units: { zi: '/ zi', eveniment: '/ eveniment', bucata: '/ bucată' },
-    selectedRegion: 'Obiecte alese',
-    selected: (count) => (count === 1 ? '1 obiect ales' : `${count} obiecte alese`),
-    limit: (max) => `Cel mult ${max} într-o cerere. Pentru mai multe, scrie-ne direct.`,
-    clear: 'Golește',
-    request: 'Cere ofertă pentru ele',
-  },
 
   errors: {
     title: 'Ceva nu a mers bine',

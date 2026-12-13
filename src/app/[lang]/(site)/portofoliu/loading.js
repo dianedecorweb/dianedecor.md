@@ -11,7 +11,6 @@ export default function PortfolioLoading() {
       <div className="flex flex-col gap-4">
         <Skeleton className="h-3 w-28" />
         <Skeleton className="h-12 w-3/4 max-w-xl" />
-        <Skeleton className="h-3 w-full max-w-2xl" />
       </div>
 
       <div className="mt-10 flex gap-2 border-y border-line py-5">
@@ -20,8 +19,8 @@ export default function PortfolioLoading() {
         ))}
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:mt-14">
-        {Array.from({ length: 6 }).map((_, index) => (
+      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:gap-x-6 lg:grid-cols-4">
+        {Array.from({ length: 8 }).map((_, index) => (
           <ProjectCardSkeleton key={index} />
         ))}
       </div>

@@ -3,16 +3,10 @@ import { Suspense } from 'react'
 
 import ContactDetails from '@/components/contact/ContactDetails'
 import ContactForm, { ContactFormFromUrl } from '@/components/contact/ContactForm'
-import FaqAccordion from '@/components/contact/FaqAccordion'
 import Container from '@/components/layout/Container'
-import SectionHeading from '@/components/layout/SectionHeading'
 import { getDictionary } from '@/i18n'
 import { alternatesFor } from '@/i18n/config'
-import { getRentalItems } from '@/lib/queries'
 import { siteConfig } from '@/lib/site-config'
-
-// ISR: paginile publice se regenerează la 5 minute după prima cerere care le găsește expirate.
-export const revalidate = 300
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
@@ -25,45 +19,32 @@ export async function generateMetadata({ params }) {
 }
 
 /**
- * Statică, servită din cache ca restul site-ului: parametrii din adresă
- * (`?tip=`, `?din=`, `?obiecte=`) îi citește formularul în browser. Până atunci
- * se vede același formular, gol, deci pagina nu sare la încărcare.
+ * Statică: `?tip=` și `?din=` le citește formularul în browser. Până atunci se
+ * vede același formular, gol, deci pagina nu sare la încărcare.
  */
 export default async function ContactPage({ params }) {
   const t = getDictionary((await params).lang)
-  const rentalNames = Object.fromEntries((await getRentalItems(t.lang)).map((item) => [item.slug, item.name]))
 
   return (
     <>
-      <Container className="pt-16 pb-12 md:pt-20 md:pb-16">
-        <SectionHeading
-          as="h1"
-          eyebrow={t.contact.eyebrow}
-          title={t.contact.title}
-          description={t.contact.text}
-        />
-      </Container>
+      <Container className="pt-16 pb-24 md:pt-20 md:pb-32">
+        <h1 className="text-center">{t.contact.title}</h1>
 
-      <Container className="pb-24 md:pb-32">
-        <div className="grid gap-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-20">
-          <div>
-            <h2 className="sr-only">{t.contact.formHeading}</h2>
-            <Suspense fallback={<ContactForm />}>
-              <ContactFormFromUrl rentalNames={rentalNames} />
-            </Suspense>
-          </div>
+        <div className="mt-12 grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+          <ContactDetails t={t} />
 
           <div>
-            <ContactDetails t={t} />
+            <h2 className="text-2xl">{t.contact.formTitle}</h2>
+            <div className="mt-8">
+              <Suspense fallback={<ContactForm />}>
+                <ContactFormFromUrl />
+              </Suspense>
+            </div>
           </div>
-        </div>
-
-        <div className="mt-20 border-t border-line pt-16">
-          <FaqAccordion title={t.contact.faqTitle} items={t.content.faq} />
         </div>
       </Container>
 
-      {/* Persistent call bar, only on this page and only on small screens. */}
+      {/* Bara de apel, doar pe această pagină și doar pe ecrane mici. */}
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-line bg-ivory/95 backdrop-blur-sm md:hidden">
         <a
           href={siteConfig.phoneHref}

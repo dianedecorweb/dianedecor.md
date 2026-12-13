@@ -1,5 +1,5 @@
 import { LOCALES, localePath } from '@/i18n/config'
-import { getCategories, getProjectSlugs, getRentalItems, getServiceSlugs } from '@/lib/queries'
+import { getCategories, getProjectSlugs } from '@/lib/queries'
 import { getSiteUrl } from '@/lib/site-config'
 
 // Generat la fiecare cerere: lista e mereu exactă și nu depinde de faptul că
@@ -9,36 +9,22 @@ export const dynamic = 'force-dynamic'
 
 const STATIC_ROUTES = [
   { path: '/', priority: 1, changeFrequency: 'monthly' },
-  { path: '/servicii', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/portofoliu', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/despre', priority: 0.6, changeFrequency: 'yearly' },
+  { path: '/info', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.8, changeFrequency: 'yearly' },
 ]
 
 export default async function sitemap() {
   const siteUrl = getSiteUrl()
-  const [projects, services, categories, rentalItems] = await Promise.all([
-    getProjectSlugs(),
-    getServiceSlugs(),
-    getCategories(),
-    getRentalItems(),
-  ])
+  const [projects, categories] = await Promise.all([getProjectSlugs(), getCategories()])
   const now = new Date()
 
   const routes = [
     ...STATIC_ROUTES,
-    // Catalogul de chirie intră în sitemap doar când are ce arăta.
-    ...(rentalItems.length > 0 ? [{ path: '/chirie-decor', priority: 0.7, changeFrequency: 'weekly' }] : []),
     ...categories.map((category) => ({
       path: `/portofoliu/categorie/${category.slug}`,
       priority: 0.8,
       changeFrequency: 'weekly',
-    })),
-    ...services.map((service) => ({
-      path: `/servicii/${service.slug}`,
-      lastModified: service.updatedAt,
-      priority: 0.7,
-      changeFrequency: 'monthly',
     })),
     ...projects.map((project) => ({
       path: `/portofoliu/${project.slug}`,

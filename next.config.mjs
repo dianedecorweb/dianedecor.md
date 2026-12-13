@@ -65,12 +65,23 @@ const nextConfig = {
         destination: '/portofoliu/categorie/:categorySlug',
         permanent: true,
       },
+      // Pagini scoase în decembrie 2026, când studioul a cerut un site doar cu
+      // Acasă, Portofoliu, Info și Contacte. Temporare (307), ca să poată fi
+      // readuse fără ca browserele să țină minte redirecționarea.
+      ...[
+        ['/servicii/:path*', '/portofoliu'],
+        ['/despre', '/info'],
+        ['/chirie-decor', '/contact'],
+      ].flatMap(([source, destination]) => [
+        { source, destination, permanent: false },
+        { source: `/ru${source}`, destination: `/ru${destination}`, permanent: false },
+      ]),
     ]
   },
 
   /**
    * Paginile publice stau sub [lang]. Adresele românești, fără prefix, ajung
-   * intern la /ro/...; vizitatorul vede tot /servicii.
+   * intern la /ro/...; vizitatorul vede tot /portofoliu.
    *
    * Ca tablou, rescrierile rulează după fișierele statice și rutele fixe
    * (imagini, sitemap, /admin, /api) și înaintea rutelor dinamice, deci prind

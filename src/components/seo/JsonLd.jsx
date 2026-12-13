@@ -32,9 +32,11 @@ export function localBusinessSchema(t) {
     },
     address: {
       '@type': 'PostalAddress',
+      streetAddress: siteConfig.streetAddress,
       addressLocality: siteConfig.city,
       addressCountry: 'MD',
     },
+    openingHours: 'Mo-Fr 09:00-18:00',
     sameAs: [siteConfig.socials.instagram, siteConfig.socials.facebook],
   }
 }

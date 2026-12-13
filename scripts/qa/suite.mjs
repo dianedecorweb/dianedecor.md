@@ -44,7 +44,8 @@ const validPayload = (extra = {}) => ({
   phone: '069216064',
   email: 'ana@example.md',
   eventType: 'Decor nuntă',
-  eventDate: '2026-11-20',
+  // Mereu peste două luni: o dată fixă ajunge în trecut și cererea e respinsă, corect.
+  eventDate: new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10),
   location: 'Chișinău',
   guestCount: 80,
   message: 'Aș vrea o ofertă pentru decor de nuntă.',
@@ -346,9 +347,9 @@ for (const [method, route] of [
 setGroup('Pagini publice')
 
 const pages = [
-  '/', '/servicii', '/portofoliu', '/despre', '/contact', '/chirie-decor',
+  '/', '/portofoliu', '/info', '/contact',
   '/portofoliu/categorie/nunti', '/portofoliu/categorie/cumetrii',
-  '/servicii/decor-nunta', '/portofoliu/nunta-ana-roman-chisinau',
+  '/portofoliu/nunta-ana-roman-chisinau',
   '/sitemap.xml', '/robots.txt', '/manifest.webmanifest',
 ]
 
@@ -378,18 +379,26 @@ for (const pathname of pages.filter((path) => !path.includes('.'))) {
 }
 
 {
-  const html = await (await fetch(`${BASE}/ru/servicii`)).text()
-  check('/ru/servicii: canonic spre /ru/servicii', /<link rel="canonical" href="[^"]*\/ru\/servicii"/.test(html))
-  check('/ru/servicii: hreflang spre varianta românească', /hrefLang="ro" href="[^"]*\/servicii"/.test(html))
-  check('/ru/servicii: linkurile din meniu rămân în rusă', html.includes('href="/ru/portofoliu"'))
+  const html = await (await fetch(`${BASE}/ru/portofoliu`)).text()
+  check('/ru/portofoliu: canonic spre /ru/portofoliu', /<link rel="canonical" href="[^"]*\/ru\/portofoliu"/.test(html))
+  check('/ru/portofoliu: hreflang spre varianta românească', /hrefLang="ro" href="[^"]*\/portofoliu"/.test(html))
+  check('/ru/portofoliu: linkurile din meniu rămân în rusă', html.includes('href="/ru/info"'))
 
-  const roHtml = await (await fetch(`${BASE}/servicii`)).text()
-  check('/servicii: html lang="ro"', roHtml.includes('<html lang="ro"'))
+  const roHtml = await (await fetch(`${BASE}/portofoliu`)).text()
+  check('/portofoliu: html lang="ro"', roHtml.includes('<html lang="ro"'))
 }
 
 {
-  const response = await fetch(`${BASE}/ro/servicii`, { redirect: 'manual' })
-  check('/ro/servicii → /servicii', response.status === 308 && response.headers.get('location')?.endsWith('/servicii'), `${response.status}`)
+  const response = await fetch(`${BASE}/ro/portofoliu`, { redirect: 'manual' })
+  check('/ro/portofoliu → /portofoliu', response.status === 308 && response.headers.get('location')?.endsWith('/portofoliu'), `${response.status}`)
+}
+
+{
+  // Paginile scoase la cererea studioului trimit spre cele care au rămas.
+  for (const [from, to] of [['/servicii/decor-nunta', '/portofoliu'], ['/despre', '/info'], ['/ru/chirie-decor', '/ru/contact']]) {
+    const response = await fetch(`${BASE}${from}`, { redirect: 'manual' })
+    check(`${from} → ${to}`, response.status === 307 && response.headers.get('location')?.endsWith(to), `${response.status} ${response.headers.get('location')}`)
+  }
 }
 
 {

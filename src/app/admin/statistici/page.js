@@ -13,8 +13,17 @@ export const metadata = {
   robots: { index: false, follow: false },
 }
 
-const CHANNEL_LABELS = { phone: 'Apeluri', instagram: 'Mesaje pe Instagram' }
-const CLICK_SOURCE_LABELS = { fereastra: 'din fereastra de la intrare', buton: 'din butonul flotant' }
+const CHANNEL_LABELS = {
+  phone: 'Apeluri',
+  instagram: 'Mesaje pe Instagram',
+  whatsapp: 'Mesaje pe WhatsApp',
+  viber: 'Mesaje pe Viber',
+}
+const CLICK_SOURCE_LABELS = {
+  fereastra: 'din fereastra de la intrare',
+  buton: 'din butonul flotant',
+  pagina: 'de pe pagini',
+}
 
 function percent(part, whole) {
   return whole > 0 ? Math.round((part / whole) * 100) : 0

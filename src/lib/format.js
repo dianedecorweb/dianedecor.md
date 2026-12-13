@@ -44,12 +44,3 @@ export function toIsoDate(value) {
   if (!value) return undefined
   return new Date(value).toISOString()
 }
-
-/** Splits DB text stored with blank lines between paragraphs. */
-export function toParagraphs(text) {
-  if (!text) return []
-  return text
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean)
-}

@@ -45,14 +45,7 @@ function localize(value, lang) {
 const projectCardSelect = {
   slug: true,
   title: true,
-  titleRu: true,
-  clientNames: true,
-  location: true,
-  locationRu: true,
-  eventDate: true,
   coverImage: true,
-  shortDescription: true,
-  shortDescriptionRu: true,
   category: { select: { name: true, nameRu: true, slug: true } },
 }
 
@@ -63,7 +56,7 @@ export async function getCategories(lang) {
       prisma.category.findMany({
         where: { published: true },
         orderBy: { order: 'asc' },
-        select: { name: true, nameRu: true, slug: true, description: true, descriptionRu: true },
+        select: { name: true, nameRu: true, slug: true },
       }),
     () => fallback.categories,
     lang
@@ -112,37 +105,6 @@ export async function getProjectsByCategory(categorySlug, lang) {
   )
 }
 
-export async function getRelatedProjects(categorySlug, excludeSlug, limit = 3, lang) {
-  return read(
-    'getRelatedProjects',
-    () =>
-      prisma.project.findMany({
-        where: {
-          published: true,
-          category: { is: { slug: categorySlug, published: true } },
-          ...(excludeSlug ? { NOT: { slug: excludeSlug } } : {}),
-        },
-        orderBy: { order: 'asc' },
-        take: limit,
-        select: projectCardSelect,
-      }),
-    () => {
-      const publishedSlugs = fallback.categories
-        .filter((cat) => cat.published)
-        .map((cat) => cat.slug)
-      return fallback.projects
-        .filter(
-          (project) =>
-            project.category.slug === categorySlug &&
-            publishedSlugs.includes(project.category.slug) &&
-            project.slug !== excludeSlug
-        )
-        .slice(0, limit)
-    },
-    lang
-  )
-}
-
 export async function getProjectBySlug(slug, lang) {
   return read(
     'getProjectBySlug',
@@ -151,8 +113,6 @@ export async function getProjectBySlug(slug, lang) {
         where: { slug, published: true, category: { is: { published: true } } },
         select: {
           ...projectCardSelect,
-          description: true,
-          descriptionRu: true,
           images: true,
           beforeImage: true,
         },
@@ -196,7 +156,7 @@ export async function getProjectNeighbours(categorySlug, currentSlug, lang) {
       prisma.project.findMany({
         where: { published: true, category: { is: { slug: categorySlug, published: true } } },
         orderBy: { order: 'asc' },
-        select: { slug: true, title: true, titleRu: true },
+        select: { slug: true, title: true },
       }),
     () => {
       const publishedSlugs = fallback.categories
@@ -221,74 +181,6 @@ export async function getProjectNeighbours(categorySlug, currentSlug, lang) {
   }
 }
 
-export async function getServices(lang) {
-  return read(
-    'getServices',
-    () =>
-      prisma.service.findMany({
-        where: { published: true },
-        orderBy: { order: 'asc' },
-        select: {
-          slug: true,
-          title: true,
-          titleRu: true,
-          shortDescription: true,
-          shortDescriptionRu: true,
-          icon: true,
-          features: true,
-          featuresRu: true,
-          coverImage: true,
-          priceFrom: true,
-        },
-      }),
-    () => fallback.services,
-    lang
-  )
-}
-
-export async function getServiceBySlug(slug, lang) {
-  return read(
-    'getServiceBySlug',
-    () =>
-      prisma.service.findFirst({
-        where: { slug, published: true },
-        select: {
-          slug: true,
-          title: true,
-          titleRu: true,
-          shortDescription: true,
-          shortDescriptionRu: true,
-          description: true,
-          descriptionRu: true,
-          icon: true,
-          features: true,
-          featuresRu: true,
-          coverImage: true,
-          priceFrom: true,
-        },
-      }),
-    () => fallback.services.find((service) => service.slug === slug) ?? null,
-    lang
-  )
-}
-
-export async function getServiceSlugs() {
-  return read(
-    'getServiceSlugs',
-    () =>
-      prisma.service.findMany({
-        where: { published: true },
-        orderBy: { order: 'asc' },
-        select: { slug: true, updatedAt: true },
-      }),
-    () => fallback.services.map(({ slug, updatedAt }) => ({ slug, updatedAt }))
-  )
-}
-
-/**
- * Reviews for the home page. Only `published` decides: the admin exposes a
- * single "shown on the site" switch, so `featured` no longer filters anything.
- */
 export async function getFeaturedTestimonials(limit = 12, lang) {
   return read(
     'getFeaturedTestimonials',
@@ -308,52 +200,6 @@ export async function getFeaturedTestimonials(limit = 12, lang) {
         },
       }),
     () => fallback.testimonials.slice(0, limit),
-    lang
-  )
-}
-
-const rentalCardSelect = {
-  id: true,
-  slug: true,
-  name: true,
-  nameRu: true,
-  description: true,
-  descriptionRu: true,
-  image: true,
-  priceFrom: true,
-  priceUnit: true,
-}
-
-/** The public rental catalogue. Empty when the studio has not added anything yet. */
-export async function getRentalItems(lang) {
-  return read(
-    'getRentalItems',
-    () =>
-      prisma.rentalItem.findMany({
-        where: { published: true },
-        orderBy: [{ order: 'asc' }, { createdAt: 'desc' }],
-        select: rentalCardSelect,
-      }),
-    () => [],
-    lang
-  )
-}
-
-/** One project with a "before" photo for the home page, featured ones first. */
-export async function getBeforeAfterShowcase(lang) {
-  return read(
-    'getBeforeAfterShowcase',
-    () =>
-      prisma.project.findFirst({
-        where: {
-          published: true,
-          beforeImage: { not: null },
-          category: { is: { published: true } },
-        },
-        orderBy: [{ featured: 'desc' }, { order: 'asc' }],
-        select: { slug: true, title: true, titleRu: true, coverImage: true, beforeImage: true },
-      }),
-    () => null,
     lang
   )
 }

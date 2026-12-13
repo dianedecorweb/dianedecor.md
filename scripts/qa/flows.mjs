@@ -20,7 +20,7 @@ const count = (selector) => page.evaluate(`document.querySelectorAll(${JSON.stri
 // ──────────────────────────────────────────── meniul pe telefon
 report.group('Meniul pe telefon (390×844)')
 await page.device(390, 844, 3)
-await page.goto(`${BASE}/servicii`, 2000)
+await page.goto(`${BASE}/portofoliu`, 2000)
 
 report.check('butonul de meniu există', await exists('button[aria-label="Deschide meniul"]'))
 await click('button[aria-label="Deschide meniul"]')
@@ -52,7 +52,7 @@ report.check('scroll blocat cât e deschis', (await page.evaluate('document.body
   report.check('panoul e opac, nu transparent', opaque && opaque.alpha === 1, opaque?.bg ?? 'lipsă')
 }
 
-report.check('meniul are toate linkurile', (await count('[role="dialog"][aria-label="Meniu"] nav a')) === 5)
+report.check('meniul are toate linkurile', (await count('[role="dialog"][aria-label="Meniu"] nav a')) === 4)
 report.check('are și numărul de telefon', await exists('[role="dialog"][aria-label="Meniu"] a[href^="tel:"]'))
 
 await page.key('Escape', 'Escape', 27)
@@ -204,13 +204,10 @@ await page.goto(`${BASE}/admin/statistici`, 2400)
 report.check('statisticile se deschid', (await text('h1')) === 'Statistici')
 report.check('graficul are 12 luni', (await count('ol[aria-label="Cereri pe lună"] > li')) === 12)
 
-await page.goto(`${BASE}/admin/servicii`, 2400)
-report.check('serviciile se deschid în panou', (await count('a[href^="/admin/servicii/"]')) >= 7)
-await click('a[href^="/admin/servicii/"]')
-await page.wait(2000)
-// Un `step` mai mare de 1 face browserul să refuze în tăcere prețuri ca 1234.
-const priceStep = await page.evaluate(`document.querySelector('#priceFrom')?.getAttribute('step') ?? '1'`)
-report.check('prețul acceptă orice sumă în lei', priceStep === '1', `step=${priceStep}`)
+// Formularul de proiect cere doar numele, categoria și pozele.
+await page.goto(`${BASE}/admin/portofoliu/nou`, 2400)
+report.check('proiect nou: câmpul Nume', await exists('#title'))
+report.check('proiect nou: fără descrieri, locație sau dată', !(await exists('#description, #shortDescription, #location, #eventDate')))
 
 await page.goto(BASE + '/admin/calendar', 2400)
 report.check('calendarul de zile ocupate se deschide', (await text('h1')) === 'Calendar')
@@ -235,15 +232,15 @@ const order = await visitor.evaluate(
   `[...document.querySelectorAll('dialog.contact-popup a')].map((a) => a.getAttribute('href')).join(' ')`
 )
 report.check(
-  'ordinea: telefon, Instagram, ofertă',
-  order === 'tel:+37369216064 https://ig.me/m/dianedecor.md /contact?din=fereastra',
+  'ordinea: telefon, Instagram, WhatsApp, Viber',
+  order === 'tel:+37369216064 https://ig.me/m/dianedecor.md https://wa.me/37369216064 viber://chat?number=%2B37369216064',
   order
 )
 
 await visitor.key('Escape', 'Escape', 27)
 report.check('Esc o închide', !(await visitor.evaluate(popupOpen)))
 
-await visitor.goto(`${BASE}/servicii`, 2400)
+await visitor.goto(`${BASE}/portofoliu`, 2400)
 report.check('nu reapare în aceeași vizită', !(await visitor.evaluate(popupOpen)))
 await visitor.close()
 

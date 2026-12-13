@@ -92,7 +92,7 @@ await page.wait(900)
 
 // ─────────────────────────────────────────── pagină fără hero
 report.group('Logo pe o pagină obișnuită')
-await page.goto(`${BASE}/servicii`, 2000)
+await page.goto(`${BASE}/contact`, 2000)
 {
   const filter = await page.evaluate(`getComputedStyle(document.querySelector('header img.site-logo')).filter`)
   report.check('fără inversare', filter === 'none', filter)

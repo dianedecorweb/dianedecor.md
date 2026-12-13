@@ -9,7 +9,7 @@ export function isLocale(value) {
   return LOCALES.includes(value)
 }
 
-/** Adresa publică a unei căi într-o limbă: `/servicii` sau `/ru/servicii`. */
+/** Adresa publică a unei căi într-o limbă: `/portofoliu` sau `/ru/portofoliu`. */
 export function localePath(lang, path = '/') {
   const clean = path.startsWith('/') ? path : `/${path}`
   if (lang !== 'ru') return clean

@@ -5,7 +5,6 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs'
 import Container from '@/components/layout/Container'
 import { canEditContent, getAdminCategories, getAdminProject } from '@/lib/admin-queries'
 import { isAuthenticated } from '@/lib/auth'
-import { toIsoDate } from '@/lib/format'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,24 +22,15 @@ export default async function EditProjectPage({ params }) {
 
   if (!project) notFound()
 
-  // <input type="date"> needs a bare YYYY-MM-DD, and the form wants no nulls.
+  // The form wants no nulls.
   const initial = {
     id: project.id,
     title: project.title,
     slug: project.slug,
     categorySlug: project.categorySlug,
-    clientNames: project.clientNames ?? '',
-    location: project.location ?? '',
-    eventDate: project.eventDate ? toIsoDate(project.eventDate).slice(0, 10) : '',
-    shortDescription: project.shortDescription,
-    description: project.description,
     coverImage: project.coverImage,
     beforeImage: project.beforeImage ?? '',
     images: project.images?.length ? project.images : [''],
-    titleRu: project.titleRu ?? '',
-    locationRu: project.locationRu ?? '',
-    shortDescriptionRu: project.shortDescriptionRu ?? '',
-    descriptionRu: project.descriptionRu ?? '',
     featured: project.featured,
     published: project.published,
     order: project.order ?? 0,

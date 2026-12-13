@@ -42,8 +42,8 @@ model Project {
   category         Category  @relation(fields: [categoryId], references: [id])
   eventDate        DateTime?
   location         String?
-  shortDescription String
-  description      String
+  shortDescription String    @default("")
+  description      String    @default("")
   coverImage       String
   // Sala goală, înainte de decor. Cu ea, pagina proiectului arată comparația.
   beforeImage      String?

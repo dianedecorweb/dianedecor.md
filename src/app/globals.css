@@ -26,6 +26,8 @@
   --color-pastel-sage-deep: #d4e1cc;
   --color-pastel-rose: #f6e1e8;
   --color-pastel-rose-deep: #eed0da;
+  --color-pastel-mint: #dcefe4;
+  --color-pastel-mint-deep: #cbe6d6;
   --color-pastel-lilac: #e9e3f3;
   --color-pastel-lilac-deep: #ddd4ec;
 
@@ -297,9 +299,8 @@ html[data-scrolled='true'] body:has(#hero) .site-header .header-cta:hover {
 
 /* Active state for the desktop navigation, from the route ScrollState records. */
 html[data-route='/'] .site-nav [data-nav='/'],
-html[data-route^='/servicii'] .site-nav [data-nav='/servicii'],
 html[data-route^='/portofoliu'] .site-nav [data-nav='/portofoliu'],
-html[data-route^='/despre'] .site-nav [data-nav='/despre'],
+html[data-route^='/info'] .site-nav [data-nav='/info'],
 html[data-route^='/contact'] .site-nav [data-nav='/contact'] {
   color: var(--color-accent-deep);
 }

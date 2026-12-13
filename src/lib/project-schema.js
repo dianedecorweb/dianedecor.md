@@ -26,10 +26,10 @@ function optional(schema) {
 
 export const projectSchema = z.object({
   title: z
-    .string({ error: 'Scrie un titlu.' })
+    .string({ error: 'Scrie numele.' })
     .trim()
-    .min(3, 'Titlul trebuie să aibă cel puțin 3 caractere.')
-    .max(120, 'Titlul poate avea maximum 120 de caractere.'),
+    .min(2, 'Numele trebuie să aibă cel puțin 2 caractere.')
+    .max(120, 'Numele poate avea maximum 120 de caractere.'),
 
   slug: optional(
     z
@@ -57,17 +57,10 @@ export const projectSchema = z.object({
     z.string().refine((value) => !Number.isNaN(Date.parse(value)), 'Introdu o dată validă.')
   ),
 
-  shortDescription: z
-    .string({ error: 'Scrie o descriere scurtă.' })
-    .trim()
-    .min(20, 'Descrierea scurtă trebuie să aibă cel puțin 20 de caractere.')
-    .max(300, 'Descrierea scurtă poate avea maximum 300 de caractere.'),
-
-  description: z
-    .string({ error: 'Scrie descrierea proiectului.' })
-    .trim()
-    .min(50, 'Descrierea trebuie să aibă cel puțin 50 de caractere.')
-    .max(4000, 'Descrierea poate avea maximum 4000 de caractere.'),
+  // Nu mai apar pe site (studioul a cerut fără descrieri); rămân opționale
+  // ca proiectele vechi care le au să se poată salva în continuare.
+  shortDescription: optional(z.string().trim().max(300, 'Cel mult 300 de caractere.')),
+  description: optional(z.string().trim().max(4000, 'Cel mult 4000 de caractere.')),
 
   coverImage: imagePath,
 

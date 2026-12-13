@@ -25,13 +25,13 @@ const DEVICES = [
 
 const PAGES = [
   '/',
-  '/servicii',
-  '/servicii/decor-nunta',
   '/portofoliu',
   '/portofoliu/categorie/nunti',
   '/portofoliu/nunta-ana-roman-chisinau',
-  '/despre',
+  '/info',
   '/contact',
+  '/ru',
+  '/ru/contact',
   '/admin/login',
 ]
 

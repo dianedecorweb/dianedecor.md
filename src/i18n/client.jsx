@@ -24,7 +24,7 @@ export function useDictionary() {
   return use(LocaleContext)
 }
 
-/** Calea paginii fără prefixul de limbă: `/ru/servicii` și `/servicii` dau `/servicii`. */
+/** Calea paginii fără prefixul de limbă: `/ru/portofoliu` și `/portofoliu` dau `/portofoliu`. */
 export function usePagePath() {
   return stripLocale(usePathname())
 }

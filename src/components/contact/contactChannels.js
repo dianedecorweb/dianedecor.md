@@ -1,15 +1,14 @@
-import { Phone, Send } from 'lucide-react'
+import { Phone } from 'lucide-react'
 
-import { InstagramIcon } from '@/components/brand/SocialIcons'
+import { InstagramIcon, ViberIcon, WhatsAppIcon } from '@/components/brand/SocialIcons'
 import { siteConfig } from '@/lib/site-config'
 
 /**
- * The three ways to reach the studio, in the order a visitor is most likely to
- * use them: a call, an Instagram message, and the quote form last — it asks the
- * most of them. Shared by the entry popup and the floating launcher so the two
- * can never disagree. Textele vin din dicționarul limbii (`t.channels`).
+ * Cum se poate lua legătura cu studioul: un apel, apoi mesaj pe Instagram,
+ * WhatsApp sau Viber. Aceeași listă în fereastra de la intrare, în butonul
+ * flotant și pe pagina de contact. Textele vin din dicționar (`t.channels`).
  *
- * `ig.me/m/<user>` opens a message thread instead of the profile page.
+ * `ig.me/m/<user>` deschide direct conversația, nu profilul.
  */
 const instagramHandle = siteConfig.socials.instagram.replace(/\/+$/, '').split('/').pop()
 
@@ -33,12 +32,20 @@ export const contactChannels = (t) => [
     external: true,
   },
   {
-    key: 'offer',
-    href: '/contact',
-    label: t.offer,
-    detail: t.offerDetail,
-    icon: Send,
+    key: 'whatsapp',
+    href: siteConfig.whatsappHref,
+    label: t.whatsapp,
+    detail: siteConfig.phone,
+    icon: WhatsAppIcon,
+    tone: 'bg-pastel-mint hover:bg-pastel-mint-deep',
+    external: true,
+  },
+  {
+    key: 'viber',
+    href: siteConfig.viberHref,
+    label: t.viber,
+    detail: siteConfig.phone,
+    icon: ViberIcon,
     tone: 'bg-pastel-lilac hover:bg-pastel-lilac-deep',
-    internal: true,
   },
 ]

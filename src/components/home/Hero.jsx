@@ -51,14 +51,12 @@ export default function Hero({ t }) {
             {t.home.heroTitle}
           </h1>
 
-          <p className="max-w-[54ch] text-ivory/85">{t.home.heroText}</p>
-
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-            <Button href="/contact" variant="inverse">
-              {t.layout.requestOffer}
-            </Button>
-            <Button href="/portofoliu" variant="light">
+            <Button href="/portofoliu" variant="inverse">
               {t.home.heroPortfolio}
+            </Button>
+            <Button href="/contact" variant="light">
+              {t.home.heroContact}
             </Button>
           </div>
         </div>

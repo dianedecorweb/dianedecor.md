@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BarChart3, CalendarDays, ExternalLink, Inbox, Images, Menu, MessageSquareQuote, Package, Sparkles, X } from 'lucide-react'
+import { BarChart3, CalendarDays, ExternalLink, Inbox, Images, Menu, MessageSquareQuote, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import Logo from '@/components/brand/Logo'
@@ -11,10 +11,8 @@ import { cn } from '@/lib/utils'
 const sections = [
   { label: 'Mesaje', href: '/admin', icon: Inbox },
   { label: 'Portofoliu', href: '/admin/portofoliu', icon: Images },
-  { label: 'Servicii', href: '/admin/servicii', icon: Sparkles },
   { label: 'Calendar', href: '/admin/calendar', icon: CalendarDays },
-  { label: 'Chirie decor', href: '/admin/chirie', icon: Package },
-  { label: 'Recenzii', href: '/admin/recenzii', icon: MessageSquareQuote },
+  { label: 'Recenzii (Info)', href: '/admin/recenzii', icon: MessageSquareQuote },
   { label: 'Statistici', href: '/admin/statistici', icon: BarChart3 },
 ]
 

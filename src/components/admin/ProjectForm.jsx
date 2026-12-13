@@ -6,12 +6,10 @@ import { Loader2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 
 import DatabaseNotice from '@/components/admin/DatabaseNotice'
-import RussianFields from '@/components/admin/RussianFields'
 import ImageListField from '@/components/admin/ImageListField'
 import ImageUploadButton from '@/components/admin/ImageUploadButton'
 import Input, { FieldError, FieldHint, FieldLabel } from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
-import Textarea from '@/components/ui/Textarea'
 import { projectMessages } from '@/lib/project-schema'
 import { slugify } from '@/lib/slug'
 
@@ -19,11 +17,6 @@ const EMPTY = {
   title: '',
   slug: '',
   categorySlug: '',
-  clientNames: '',
-  location: '',
-  eventDate: '',
-  shortDescription: '',
-  description: '',
   coverImage: '',
   beforeImage: '',
   images: [''],
@@ -132,22 +125,18 @@ export default function ProjectForm({ project, categories, readOnly }) {
 
       <div className="grid gap-8 md:grid-cols-2">
         <div className="md:col-span-2">
-          <FieldLabel htmlFor="title">Titlu</FieldLabel>
-          <Input {...field('title')} type="text" className="mt-2" />
-          <FieldError id="title-error">{errors.title}</FieldError>
-        </div>
-
-        <div>
-          <FieldLabel htmlFor="slug" optional>
-            Slug (se generează din titlu)
-          </FieldLabel>
+          <FieldLabel htmlFor="title">Numele</FieldLabel>
           <Input
-            {...field('slug')}
+            {...field('title')}
             type="text"
             className="mt-2"
-            placeholder={slugify(values.title) || 'nunta-ana-roman'}
+            placeholder="Catalin & Iana"
+            aria-describedby="title-hint"
           />
-          <FieldError id="slug-error">{errors.slug}</FieldError>
+          <FieldHint id="title-hint">
+            Mirii la nunți, copilul la cumetrii. Apare sub poză, pe site.
+          </FieldHint>
+          <FieldError id="title-error">{errors.title}</FieldError>
         </div>
 
         <div>
@@ -161,30 +150,6 @@ export default function ProjectForm({ project, categories, readOnly }) {
             ))}
           </Select>
           <FieldError id="categorySlug-error">{errors.categorySlug}</FieldError>
-        </div>
-
-        <div>
-          <FieldLabel htmlFor="clientNames" optional>
-            Numele clienților
-          </FieldLabel>
-          <Input {...field('clientNames')} type="text" className="mt-2" placeholder="Ana & Roman" />
-          <FieldError id="clientNames-error">{errors.clientNames}</FieldError>
-        </div>
-
-        <div>
-          <FieldLabel htmlFor="location" optional>
-            Locația
-          </FieldLabel>
-          <Input {...field('location')} type="text" className="mt-2" placeholder="Chișinău" />
-          <FieldError id="location-error">{errors.location}</FieldError>
-        </div>
-
-        <div>
-          <FieldLabel htmlFor="eventDate" optional>
-            Data evenimentului
-          </FieldLabel>
-          <Input {...field('eventDate')} type="date" className="mt-2" />
-          <FieldError id="eventDate-error">{errors.eventDate}</FieldError>
         </div>
 
         <div>
@@ -203,23 +168,6 @@ export default function ProjectForm({ project, categories, readOnly }) {
             Poziția în portofoliu. Numărul mai mic apare mai sus: 0 e primul proiect din listă.
           </FieldHint>
           <FieldError id="order-error">{errors.order}</FieldError>
-        </div>
-
-        <div className="md:col-span-2">
-          <FieldLabel htmlFor="shortDescription">Descriere scurtă</FieldLabel>
-          <Textarea {...field('shortDescription')} rows={2} className="mt-2" />
-          <FieldError id="shortDescription-error">{errors.shortDescription}</FieldError>
-        </div>
-
-        <div className="md:col-span-2">
-          <FieldLabel htmlFor="description">Descriere completă</FieldLabel>
-          <Textarea
-            {...field('description')}
-            rows={10}
-            className="mt-2"
-            placeholder="Separă paragrafele cu un rând gol."
-          />
-          <FieldError id="description-error">{errors.description}</FieldError>
         </div>
 
         <div className="md:col-span-2">
@@ -296,17 +244,6 @@ export default function ProjectForm({ project, categories, readOnly }) {
             }
           />
         </div>
-
-        <RussianFields
-          field={field}
-          errors={errors}
-          fields={[
-            { name: 'titleRu', label: 'Titlu' },
-            { name: 'locationRu', label: 'Locația' },
-            { name: 'shortDescriptionRu', label: 'Descriere scurtă', rows: 2 },
-            { name: 'descriptionRu', label: 'Descriere completă', rows: 8 },
-          ]}
-        />
 
         <div className="flex flex-col gap-4 md:col-span-2">
           <label className="flex items-center gap-3 text-sm text-ink">

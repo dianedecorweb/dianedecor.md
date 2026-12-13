@@ -10,7 +10,7 @@ export default function CategoryFilter({ categories, activeSlug, t }) {
 
   return (
     <nav aria-label={t.portfolio.filterAria}>
-      <ul className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+      <ul className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:justify-center md:px-0">
         {options.map((option) => {
           const isActive = (option.slug ?? null) === (activeSlug ?? null)
 

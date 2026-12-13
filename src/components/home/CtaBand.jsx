@@ -1,37 +1,13 @@
-import { Phone } from 'lucide-react'
-
+import ChannelButtons from '@/components/contact/ChannelButtons'
 import Container from '@/components/layout/Container'
-import Button from '@/components/ui/Button'
-import { siteConfig } from '@/lib/site-config'
 
-export default function CtaBand({
-  t,
-  title = t.home.ctaTitle,
-  description = t.home.ctaText,
-  ctaHref = '/contact',
-}) {
+/** Finalul fiecărei pagini: un titlu scurt și cele patru feluri de a ne scrie. */
+export default function CtaBand({ t }) {
   return (
-    <section aria-labelledby="cta-band-title" className="bg-ink text-ivory">
-      <Container className="flex flex-col items-start gap-8 py-14 md:py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-        <div className="flex flex-col gap-4">
-          <h2 id="cta-band-title" className="max-w-[18ch] text-ivory">
-            {title}
-          </h2>
-          <p className="max-w-[52ch] text-ivory/70">{description}</p>
-        </div>
-
-        <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-center">
-          <Button href={ctaHref} variant="inverse">
-            {t.layout.requestOffer}
-          </Button>
-          <a
-            href={siteConfig.phoneHref}
-            className="inline-flex h-12 items-center justify-center gap-2 text-sm tracking-[0.02em] text-ivory transition-colors duration-200 ease-out hover:text-accent"
-          >
-            <Phone size={16} aria-hidden="true" />
-            {siteConfig.phone}
-          </a>
-        </div>
+    <section aria-labelledby="cta-band-title" className="border-t border-line bg-paper">
+      <Container className="flex flex-col items-center gap-8 py-14 text-center md:py-16">
+        <h2 id="cta-band-title">{t.home.contactTitle}</h2>
+        <ChannelButtons source="pagina" className="w-full max-w-2xl sm:grid-cols-2" />
       </Container>
     </section>
   )

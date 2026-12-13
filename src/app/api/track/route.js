@@ -1,8 +1,8 @@
 import { isDatabaseConfigured, prisma } from '@/lib/prisma'
 import { checkRateLimit, getClientIp, recordRateLimitHit } from '@/lib/rate-limit'
 
-const CLICK_CHANNELS = ['phone', 'instagram']
-const CLICK_SOURCES = ['fereastra', 'buton']
+const CLICK_CHANNELS = ['phone', 'instagram', 'whatsapp', 'viber']
+const CLICK_SOURCES = ['fereastra', 'buton', 'pagina']
 
 /** Destul pentru oricine apasă de câteva ori, puțin pentru cine ar umfla cifrele. */
 const RATE_LIMIT = { limit: 20, windowMs: 10 * 60 * 1000 }

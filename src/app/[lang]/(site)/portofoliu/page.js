@@ -1,12 +1,9 @@
-import { ImageOff } from 'lucide-react'
-
 import CtaBand from '@/components/home/CtaBand'
 import Container from '@/components/layout/Container'
-import SectionHeading from '@/components/layout/SectionHeading'
 import CategoryFilter from '@/components/portfolio/CategoryFilter'
 import ProjectGrid from '@/components/portfolio/ProjectGrid'
-import EmptyState from '@/components/ui/EmptyState'
 import { getDictionary } from '@/i18n'
+import { Link } from '@/i18n/client'
 import { alternatesFor } from '@/i18n/config'
 import { getCategories, getProjectsByCategory } from '@/lib/queries'
 
@@ -24,9 +21,8 @@ export async function generateMetadata({ params }) {
 }
 
 /**
- * Every project. Filtering lives in `/portofoliu/categorie/[slug]`, which is
- * prerendered — reading `?categorie=` here made this page uncacheable, and the
- * old query string still works through the redirect in `next.config.mjs`.
+ * Tot portofoliul, câte o secțiune pe categorie (Nunți, Cumetrii...), cu poza și
+ * numele sub ea. Filtrul duce la `/portofoliu/categorie/[slug]`, prerandată.
  */
 export default async function PortfolioPage({ params }) {
   const t = getDictionary((await params).lang)
@@ -34,35 +30,38 @@ export default async function PortfolioPage({ params }) {
     getCategories(t.lang),
     getProjectsByCategory(null, t.lang),
   ])
+  const sections = categories
+    .map((category) => ({
+      category,
+      projects: projects.filter((project) => project.category.slug === category.slug),
+    }))
+    .filter((section) => section.projects.length > 0)
 
   return (
     <>
-      <Container className="pt-16 pb-12 md:pt-20 md:pb-16">
-        <SectionHeading
-          as="h1"
-          eyebrow={t.portfolio.eyebrow}
-          title={t.portfolio.title}
-          description={t.portfolio.text}
-        />
+      <Container className="pt-16 pb-20 md:pt-20 md:pb-28">
+        <h1 className="text-center">{t.portfolio.title}</h1>
 
-        <div className="mt-10 border-y border-line py-5">
+        <div className="mt-8 border-y border-line py-5">
           <CategoryFilter categories={categories} activeSlug={null} t={t} />
         </div>
 
-        <div className="mt-10 md:mt-14">
-          <h2 className="sr-only">{t.portfolio.allProjects}</h2>
-
-          {projects.length > 0 ? (
-            <ProjectGrid projects={projects} t={t} />
-          ) : (
-            <EmptyState
-              icon={ImageOff}
-              title={t.portfolio.emptyTitle}
-              description={t.portfolio.emptyText}
-              actionLabel={t.portfolio.emptyAction}
-              actionHref="/portofoliu"
-            />
-          )}
+        <div className="mt-12 flex flex-col gap-16 md:gap-20">
+          {sections.map(({ category, projects: items }, index) => (
+            <section key={category.slug} aria-labelledby={`categorie-${category.slug}`}>
+              <h2
+                id={`categorie-${category.slug}`}
+                className="text-center font-sans text-sm font-medium tracking-[0.24em] uppercase"
+              >
+                <Link href={`/portofoliu/categorie/${category.slug}`} className="inline-flex min-h-11 items-center hover:text-accent-deep">
+                  {category.name}
+                </Link>
+              </h2>
+              <div className="mt-8">
+                <ProjectGrid projects={items} t={t} priorityCount={index === 0 ? 1 : 0} />
+              </div>
+            </section>
+          ))}
         </div>
       </Container>
 

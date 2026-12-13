@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import Input, { FieldError, FieldLabel } from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import Textarea from '@/components/ui/Textarea'
-import { Link, useDictionary } from '@/i18n/client'
+import { useDictionary } from '@/i18n/client'
 import { serviceEventTypes } from '@/lib/site-config'
 
 const EMPTY_FORM = {
@@ -57,35 +57,22 @@ function useAvailability(day) {
 }
 
 /**
- * Formularul precompletat din adresă: `?tip=decor-nunta` alege tipul,
- * `?din=` spune de unde vine vizitatorul, iar `?din=chirie&obiecte=a,b` scrie
- * în mesaj obiectele alese din catalog. Citit în browser, ca pagina de contact
- * să poată fi statică; numele obiectelor vin de pe server, nu din adresă.
+ * Formularul precompletat din adresă: `?tip=decor-nunta` alege tipul, iar
+ * `?din=` spune de unde vine vizitatorul (fereastra, butonul flotant).
+ * Citit în browser, ca pagina de contact să poată fi statică.
  */
-export function ContactFormFromUrl({ rentalNames }) {
-  const { form: t } = useDictionary()
+export function ContactFormFromUrl() {
   const params = useSearchParams()
   const tip = params.get('tip')
-  const din = params.get('din') ?? 'site'
-  let initialEventType = tip && Object.hasOwn(serviceEventTypes, tip) ? serviceEventTypes[tip] : ''
-  let initialMessage = ''
-
-  const picked = din === 'chirie' ? [...new Set((params.get('obiecte') ?? '').split(','))].slice(0, 40) : []
-  const names = picked.filter((slug) => Object.hasOwn(rentalNames, slug)).map((slug) => rentalNames[slug])
-  if (names.length > 0) {
-    initialEventType ||= serviceEventTypes['chirie-decor']
-    initialMessage = `${t.rentalIntro}\n${names.map((name) => `• ${name}`).join('\n')}\n\n`
-  }
-
-  return <ContactForm initialEventType={initialEventType} initialMessage={initialMessage} source={din} />
+  const initialEventType = tip && Object.hasOwn(serviceEventTypes, tip) ? serviceEventTypes[tip] : ''
+  return <ContactForm initialEventType={initialEventType} source={params.get('din') ?? 'site'} />
 }
 
-export default function ContactForm({ initialEventType = '', initialMessage = '', source = 'site' }) {
+export default function ContactForm({ initialEventType = '', source = 'site' }) {
   const { lang, form: t } = useDictionary()
   const [values, setValues] = useState({
     ...EMPTY_FORM,
     eventType: initialEventType,
-    message: initialMessage,
   })
   const booked = useAvailability(values.eventDate)
   const [errors, setErrors] = useState({})
@@ -324,7 +311,7 @@ export default function ContactForm({ initialEventType = '', initialMessage = ''
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] bg-ink px-7 text-sm font-medium tracking-[0.02em] text-ivory transition-colors duration-200 ease-out hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[3px] bg-ink px-7 text-sm font-medium tracking-[0.02em] whitespace-nowrap text-ivory transition-colors duration-200 ease-out hover:bg-accent-deep disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? (
             <>
@@ -337,11 +324,7 @@ export default function ContactForm({ initialEventType = '', initialMessage = ''
         </button>
 
         <p className="text-sm text-muted">
-          {t.consent}{' '}
-          <Link href="/despre" className="underline underline-offset-2 hover:text-accent-deep">
-            {t.consentLink}
-          </Link>
-          .
+          {t.consent}
         </p>
       </div>
     </form>

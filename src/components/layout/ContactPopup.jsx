@@ -29,7 +29,7 @@ function markSeen() {
 }
 
 /**
- * Greets a visitor once per visit with the three ways to reach the studio.
+ * Greets a visitor once per visit with the ways to reach the studio.
  *
  * Built on the native <dialog>: `showModal()` gives the top layer, the Esc key,
  * focus kept inside and the page behind made inert, with no code of our own.
@@ -38,7 +38,7 @@ function markSeen() {
  */
 export default function ContactPopup() {
   const dialogRef = useRef(null)
-  const { channels, popup } = useDictionary()
+  const { channels } = useDictionary()
   const pathname = usePagePath()
 
   useEffect(() => {
@@ -76,14 +76,13 @@ export default function ContactPopup() {
         </button>
 
         <h2 id="contact-popup-title" className="font-display text-[1.875rem] leading-tight">
-          {popup.title}
+          {channels.title}
         </h2>
         <Heart
           size={18}
           aria-hidden="true"
           className="mx-auto mt-3 fill-pastel-rose-deep text-[#c98fa2]"
         />
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{popup.text}</p>
 
         <ul className="mt-6 flex flex-col gap-3">
           {contactChannels(channels).map((channel) => {

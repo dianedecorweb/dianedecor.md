@@ -8,7 +8,7 @@ import { contactChannels } from '@/components/contact/contactChannels'
 import { useDictionary, usePagePath } from '@/i18n/client'
 
 /**
- * Floating "Contactele noastre" button. Opens the same three channels as the
+ * Floating "Contactele noastre" button. Opens the same channels as the
  * entry popup, so a visitor who closed the popup can still find them.
  *
  * Not on /contact: the visitor is already at the form there, and on phones that
@@ -43,9 +43,7 @@ export default function ContactLauncher() {
 
   const close = () => setIsOpen(false)
 
-  // Pe /chirie-decor bara cu obiectele alese stă jos, pe toată lățimea, și are
-  // propriul buton de ofertă; butonul flotant i l-ar acoperi.
-  if (pathname.startsWith('/contact') || pathname.startsWith('/chirie-decor')) return null
+  if (pathname.startsWith('/contact')) return null
 
   return (
     <div
