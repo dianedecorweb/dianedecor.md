@@ -18,7 +18,9 @@
     "qa:flows": "node scripts/qa/flows.mjs",
     "postinstall": "prisma generate",
     "qa:telegram": "node scripts/qa/telegram-flow.mjs",
-    "qa:brand": "node scripts/qa/brand.mjs"
+    "qa:brand": "node scripts/qa/brand.mjs",
+    "qa:live": "node scripts/qa/live.mjs",
+    "qa:speed": "node scripts/qa/speed.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
