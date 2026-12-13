@@ -101,6 +101,10 @@ export default function Lightbox({ images, projectTitle }) {
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 quality={85}
+                // Primul rând de pe telefon e deasupra pliului: fără asta,
+                // poza LCP a paginii aștepta ca o poză lazy oarecare.
+                loading={index < 2 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : undefined}
                 className="object-cover"
               />
             </button>
