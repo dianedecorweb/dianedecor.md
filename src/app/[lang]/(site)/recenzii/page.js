@@ -14,12 +14,12 @@ export async function generateMetadata({ params }) {
   return {
     title: t.info.metaTitle,
     description: t.info.metaDescription,
-    alternates: alternatesFor(lang, '/info'),
+    alternates: alternatesFor(lang, '/recenzii'),
   }
 }
 
-/** „Info”: recenziile clienților, editate din panou la Recenzii. */
-export default async function InfoPage({ params }) {
+/** „Recenzii” (fostă „Info”, redenumită la cererea studioului), editate din panou. */
+export default async function ReviewsPage({ params }) {
   const t = getDictionary((await params).lang)
   const testimonials = await getFeaturedTestimonials(50, t.lang)
 

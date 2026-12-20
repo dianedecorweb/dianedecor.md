@@ -1,11 +1,7 @@
 import {
   categories as rawCategories,
-  projects as rawProjects,
-  projectCoverPath,
-  projectImagePaths,
   services as rawServices,
   serviceCoverPath,
-  testimonials as rawTestimonials,
 } from '@/lib/content'
 
 /**
@@ -16,38 +12,22 @@ import {
 
 const seededAt = new Date('2026-01-01T00:00:00.000Z')
 
-const categoryByslug = new Map(rawCategories.map((category) => [category.slug, category]))
+// Ordinea cerută de studio: „Cerere în căsătorie” ultima, fără „Cununie în aer
+// liber”. Aceeași ordine ca în baza de date, dacă aceasta nu răspunde.
+const CATEGORY_ORDER = ['nunti', 'cumetrii', 'aniversari', 'decor-de-craciun', 'evenimente-corporative', 'cerere-in-casatorie']
 
-export const categories = rawCategories.map((category) => ({
+export const categories = CATEGORY_ORDER.map((slug) => rawCategories.find((category) => category.slug === slug)).filter(Boolean).map((category) => ({
   name: category.name,
   slug: category.slug,
   description: category.description,
   published: true,
 }))
 
-export const projects = rawProjects.map((project) => {
-  const category = categoryByslug.get(project.categorySlug)
+// Proiectele și recenziile demo nu mai apar nicăieri, nici când baza de date
+// nu răspunde: site-ul se predă curat, doar cu lucrări reale adăugate din panou.
+export const projects = []
 
-  return {
-    slug: project.slug,
-    title: project.title,
-    clientNames: project.clientNames,
-    location: project.location,
-    eventDate: project.eventDate ? new Date(project.eventDate) : null,
-    coverImage: projectCoverPath(project.slug),
-    shortDescription: project.shortDescription,
-    description: project.description,
-    images: projectImagePaths(project.slug, project.imageCount),
-    tags: project.tags,
-    category: { name: category.name, slug: category.slug },
-    updatedAt: seededAt,
-  }
-})
-
-export const featuredProjects = projects.filter((project) => {
-  const source = rawProjects.find((raw) => raw.slug === project.slug)
-  return source.featured
-})
+export const featuredProjects = []
 
 export const services = rawServices.map((service) => ({
   slug: service.slug,
@@ -61,10 +41,4 @@ export const services = rawServices.map((service) => ({
   updatedAt: seededAt,
 }))
 
-export const testimonials = rawTestimonials.map((testimonial, index) => ({
-  id: `fallback-testimonial-${index + 1}`,
-  authorName: testimonial.authorName,
-  eventType: testimonial.eventType,
-  content: testimonial.content,
-  rating: testimonial.rating,
-}))
+export const testimonials = []

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 const STATIC_ROUTES = [
   { path: '/', priority: 1, changeFrequency: 'monthly' },
   { path: '/portofoliu', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/info', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/recenzii', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.8, changeFrequency: 'yearly' },
 ]
 

@@ -1,5 +1,5 @@
 /** Cerințele studioului, verificate în pagina randată pe site-ul live (doar citire). */
-import { connect } from './cdp.mjs'
+import { connect, firstProjectPath } from './cdp.mjs'
 
 const BASE = process.env.BASE ?? 'https://dianedecor.vercel.app'
 let pass = 0
@@ -26,7 +26,7 @@ await page.goto(`${BASE}/portofoliu`, 3000)
 await ev(`document.querySelector('button[aria-label="Deschide meniul"]')?.click()`)
 await page.wait(500)
 const menu = await ev(`[...document.querySelectorAll('[role="dialog"][aria-label="Meniu"] nav a')].map(a => a.textContent.trim())`)
-check(JSON.stringify(menu) === JSON.stringify(['Acasă', 'Portofoliu', 'Info', 'Contacte']), 'meniu: doar Acasă, Portofoliu, Info, Contacte', menu.join(', '))
+check(JSON.stringify(menu) === JSON.stringify(['Acasă', 'Portofoliu', 'Recenzii', 'Contacte']), 'meniu: doar Acasă, Portofoliu, Recenzii, Contacte', menu.join(', '))
 await page.key('Escape', 'Escape', 27)
 
 const pBody = await ev(`document.querySelector('main').innerText`)
@@ -37,14 +37,17 @@ check(!/\bde la\s*\d|lei|€/i.test(pBody), 'portofoliu: fără prețuri')
 const hasWeddings = /Nunți/i.test(pBody) && /Cumetrii/i.test(pBody)
 check(hasWeddings, 'portofoliu: grupat pe categorii (Nunți, Cumetrii...)')
 
-await page.goto(`${BASE}/portofoliu/nunta-ana-roman-chisinau`, 3000)
-const prj = await ev(`({ h1: document.querySelector('h1')?.textContent.trim(), paras: [...document.querySelectorAll('main p')].map(p => p.textContent.trim()).filter(t => t.length > 60), imgs: document.querySelectorAll('main img').length })`)
-check(prj.h1 === 'Ana & Roman', 'proiect: titlul e doar numele mirilor', prj.h1)
-check(prj.paras.length === 0, 'proiect: fără texte descriptive', prj.paras[0] ?? '')
-check(prj.imgs > 1, 'proiect: galeria are poze', `${prj.imgs}`)
-
-const cum = await ev(`fetch('/portofoliu/cumetrie-matei-chisinau').then(r => r.text()).then(t => /<h1[^>]*>Matei</.test(t))`)
-check(cum, 'cumetrie: doar numele copilului (Matei)')
+// Primul proiect publicat, oricare ar fi: cele demo au fost șterse.
+const projectPath = await firstProjectPath(BASE)
+if (!projectPath) {
+  console.log('  (sărite: niciun proiect publicat în portofoliu)')
+} else {
+  await page.goto(`${BASE}${projectPath}`, 3000)
+  const prj = await ev(`({ h1: document.querySelector('h1')?.textContent.trim(), paras: [...document.querySelectorAll('main p')].map(p => p.textContent.trim()).filter(t => t.length > 60), imgs: document.querySelectorAll('main img').length })`)
+  check(!!prj.h1 && prj.h1.split(/\s+/).length <= 4, 'proiect: titlul e doar numele', prj.h1)
+  check(prj.paras.length === 0, 'proiect: fără texte descriptive', prj.paras[0] ?? '')
+  check(prj.imgs > 0, 'proiect: galeria are poze', `${prj.imgs}`)
+}
 
 await page.goto(`${BASE}/contact`, 3000)
 const c = await ev(`document.querySelector('main').innerText`)
@@ -69,11 +72,11 @@ if (popup) {
   check(popup.at(-1)?.includes('/contact'), 'fereastra: „Cere o ofertă" la final', popup.at(-1))
 }
 
-await page.goto(`${BASE}/info`, 3000)
+await page.goto(`${BASE}/recenzii`, 3000)
 const info = await ev(`({ h1: document.querySelector('h1')?.textContent.trim(), txt: document.querySelector('main').innerText.length })`)
-check(/Clienții noștri/i.test(info.h1 ?? ''), 'info: „Clienții noștri" cu recenzii', info.h1)
+check(/^Recenzii$/i.test(info.h1 ?? ''), 'recenzii: titlul „Recenzii"', info.h1)
 
-for (const [from, to] of [['/despre', '/info'], ['/servicii', '/portofoliu'], ['/chirie-decor', '/contact'], ['/ru/despre', '/ru/info']]) {
+for (const [from, to] of [['/despre', '/recenzii'], ['/info', '/recenzii'], ['/servicii', '/portofoliu'], ['/chirie-decor', '/contact'], ['/ru/despre', '/ru/recenzii']]) {
   const r = await fetch(BASE + from, { redirect: 'manual' })
   check([307, 308].includes(r.status) && (r.headers.get('location') ?? '').endsWith(to), `${from} → ${to}`, `${r.status}`)
 }

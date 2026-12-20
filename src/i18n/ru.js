@@ -45,6 +45,7 @@ const ru = {
     categoryUnavailable: 'Категория недоступна',
     emptyTitle: 'В этой категории пока нет проектов.',
     emptyAction: 'Смотреть всё портфолио',
+    emptyAll: 'Работы скоро появятся здесь.',
   },
 
   project: {
@@ -57,10 +58,10 @@ const ru = {
   },
 
   info: {
-    metaTitle: 'Наши клиенты',
-    metaDescription: 'Отзывы клиентов DianeDecor.',
-    title: 'Наши клиенты',
-    empty: 'Скоро.',
+    metaTitle: 'Отзывы',
+    metaDescription: 'Отзывы клиентов DianeDecor о декоре их свадеб, крестин и мероприятий.',
+    title: 'Отзывы',
+    empty: 'Первые отзывы скоро появятся здесь.',
   },
 
   contact: {

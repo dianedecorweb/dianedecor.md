@@ -5,7 +5,7 @@
  *   node devices.mjs
  */
 
-import { connect, reporter } from './cdp.mjs'
+import { connect, reporter, firstProjectPath } from './cdp.mjs'
 
 const BASE = process.env.BASE ?? 'http://localhost:3000'
 
@@ -27,13 +27,16 @@ const PAGES = [
   '/',
   '/portofoliu',
   '/portofoliu/categorie/nunti',
-  '/portofoliu/nunta-ana-roman-chisinau',
-  '/info',
+  '/recenzii',
   '/contact',
   '/ru',
   '/ru/contact',
   '/admin/login',
 ]
+
+// Pagina unui proiect intră doar dacă portofoliul are măcar unul.
+const projectPath = await firstProjectPath(BASE)
+if (projectPath) PAGES.splice(4, 0, projectPath)
 
 /** Rulează în pagină: caută ce depășește ecranul și ce e prea mic de atins. */
 const AUDIT = `(() => {

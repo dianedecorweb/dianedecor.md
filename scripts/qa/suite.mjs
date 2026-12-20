@@ -355,11 +355,18 @@ for (const [method, route] of [
 setGroup('Pagini publice')
 
 const pages = [
-  '/', '/portofoliu', '/info', '/contact',
+  '/', '/portofoliu', '/recenzii', '/contact',
   '/portofoliu/categorie/nunti', '/portofoliu/categorie/cumetrii',
-  '/portofoliu/nunta-ana-roman-chisinau',
   '/sitemap.xml', '/robots.txt', '/manifest.webmanifest',
 ]
+
+// Un proiect real, dacă există: testele nu mai depind de cele demo.
+{
+  const xml = await (await fetch(`${BASE}/sitemap.xml`)).text()
+  const project = xml.match(/<loc>[^<]*?(\/portofoliu\/(?!categorie\/)[^</]+)<\/loc>/)?.[1]
+  if (project) pages.push(project)
+  else console.log('  (fără proiect publicat: pagina de proiect nu se verifică)')
+}
 
 for (const pathname of pages) {
   const response = await fetch(`${BASE}${pathname}`)
@@ -397,7 +404,7 @@ for (const pathname of pages.filter((path) => !path.includes('.'))) {
   const html = await (await fetch(`${BASE}/ru/portofoliu`)).text()
   check('/ru/portofoliu: canonic spre /ru/portofoliu', /<link rel="canonical" href="[^"]*\/ru\/portofoliu"/.test(html))
   check('/ru/portofoliu: hreflang spre varianta românească', /hrefLang="ro" href="[^"]*\/portofoliu"/.test(html))
-  check('/ru/portofoliu: linkurile din meniu rămân în rusă', html.includes('href="/ru/info"'))
+  check('/ru/portofoliu: linkurile din meniu rămân în rusă', html.includes('href="/ru/recenzii"'))
 
   const roHtml = await (await fetch(`${BASE}/portofoliu`)).text()
   check('/portofoliu: html lang="ro"', roHtml.includes('<html lang="ro"'))
@@ -410,7 +417,7 @@ for (const pathname of pages.filter((path) => !path.includes('.'))) {
 
 {
   // Paginile scoase la cererea studioului trimit spre cele care au rămas.
-  for (const [from, to] of [['/servicii/decor-nunta', '/portofoliu'], ['/despre', '/info'], ['/ru/chirie-decor', '/ru/contact']]) {
+  for (const [from, to] of [['/servicii/decor-nunta', '/portofoliu'], ['/despre', '/recenzii'], ['/ru/chirie-decor', '/ru/contact']]) {
     const response = await fetch(`${BASE}${from}`, { redirect: 'manual' })
     check(`${from} → ${to}`, response.status === 307 && response.headers.get('location')?.endsWith(to), `${response.status} ${response.headers.get('location')}`)
   }

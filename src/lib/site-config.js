@@ -40,7 +40,7 @@ export function getSiteUrl() {
 export const navigation = [
   { label: 'Acasă', href: '/' },
   { label: 'Portofoliu', href: '/portofoliu' },
-  { label: 'Info', href: '/info' },
+  { label: 'Recenzii', href: '/recenzii' },
   { label: 'Contacte', href: '/contact' },
 ]
 

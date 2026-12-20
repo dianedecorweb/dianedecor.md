@@ -12,7 +12,7 @@ const sections = [
   { label: 'Mesaje', href: '/admin', icon: Inbox },
   { label: 'Portofoliu', href: '/admin/portofoliu', icon: Images },
   { label: 'Calendar', href: '/admin/calendar', icon: CalendarDays },
-  { label: 'Recenzii (Info)', href: '/admin/recenzii', icon: MessageSquareQuote },
+  { label: 'Recenzii', href: '/admin/recenzii', icon: MessageSquareQuote },
   { label: 'Statistici', href: '/admin/statistici', icon: BarChart3 },
 ]
 

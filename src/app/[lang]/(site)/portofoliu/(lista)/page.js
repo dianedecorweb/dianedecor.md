@@ -46,6 +46,8 @@ export default async function PortfolioPage({ params }) {
           <CategoryFilter categories={categories} activeSlug={null} t={t} />
         </div>
 
+        {sections.length === 0 ? <p className="mt-12 text-center text-muted">{t.portfolio.emptyAll}</p> : null}
+
         <div className="mt-12 flex flex-col gap-16 md:gap-20">
           {sections.map(({ category, projects: items }, index) => (
             <section key={category.slug} aria-labelledby={`categorie-${category.slug}`}>

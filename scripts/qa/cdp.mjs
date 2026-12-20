@@ -127,3 +127,13 @@ export function reporter() {
     },
   }
 }
+
+/**
+ * Primul proiect publicat, luat din sitemap, sau null dacă portofoliul e gol.
+ * Testele nu mai depind de proiectele demo, care au fost șterse.
+ */
+export async function firstProjectPath(base) {
+  const xml = await (await fetch(`${base}/sitemap.xml`)).text()
+  const match = xml.match(/<loc>[^<]*?(\/portofoliu\/(?!categorie\/)[^</]+)<\/loc>/)
+  return match ? match[1] : null
+}

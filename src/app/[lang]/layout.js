@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { preload } from 'react-dom'
+import { Analytics } from '@vercel/analytics/next'
 
 import ScrollState from '@/components/layout/ScrollState'
 import { fontClasses } from '@/app/fonts'
@@ -82,6 +83,8 @@ export default async function LocaleRootLayout({ children, params }) {
           <ScrollState />
           {children}
         </LocaleProvider>
+        {/* Vercel Web Analytics, doar pe site-ul public; panoul de admin nu se numără. */}
+        <Analytics />
       </body>
     </html>
   )

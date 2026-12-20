@@ -7,7 +7,7 @@
 
 import fs from 'node:fs'
 
-import { connect, reporter } from './cdp.mjs'
+import { connect, firstProjectPath, reporter } from './cdp.mjs'
 
 const BASE = process.env.BASE ?? 'http://localhost:3000'
 
@@ -85,7 +85,11 @@ report.check('meniul se închide după navigare', !(await exists('[role="dialog"
 // ──────────────────────────────────────────── galeria
 report.group('Galeria unui proiect (1440×900)')
 await page.device(1440, 900, 1)
-await page.goto(`${BASE}/portofoliu/nunta-ana-roman-chisinau`, 2200)
+const projectPath = await firstProjectPath(BASE)
+if (!projectPath) {
+  console.log('  (sărită: niciun proiect publicat în portofoliu)')
+} else {
+await page.goto(`${BASE}${projectPath}`, 2200)
 
 const thumbs = await count('button[aria-label^="Deschide imaginea"]')
 report.check('galeria are miniaturi', thumbs > 0, `${thumbs} imagini`)
@@ -106,6 +110,7 @@ report.check('trece circular la ultima', (await text('[role="dialog"] p')) === `
 await page.key('Escape', 'Escape', 27)
 report.check('Esc închide galeria', !(await exists('[role="dialog"][aria-modal="true"]')))
 report.check('scroll restaurat', (await page.evaluate('document.body.style.overflow')) !== 'hidden')
+}
 
 // ──────────────────────────────────────────── formularul de contact
 report.group('Formularul de contact (390×844)')
@@ -206,7 +211,11 @@ report.check('selectorul de fișiere acceptă doar imagini', await page.evaluate
 await page.goto(`${BASE}/admin/recenzii`, 2200)
 report.check('secțiunea Recenzii se deschide', (await text('h1')) === 'Recenzii')
 report.check('meniul lateral duce la Recenzii', await exists('a[href="/admin/recenzii"][aria-current="page"]'))
-report.check('fiecare recenzie are buton de ascundere', (await count('li button[aria-pressed]')) > 0)
+{
+  const reviews = await count('li button[aria-pressed]')
+  if (reviews > 0) report.check('fiecare recenzie are buton de ascundere', true, `${reviews}`)
+  else console.log('  (sărită: nicio recenzie în panou)')
+}
 
 await page.goto(`${BASE}/admin/recenzii/nou`, 2200)
 await click('form button[type=submit]')

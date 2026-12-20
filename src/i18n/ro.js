@@ -47,6 +47,7 @@ const ro = {
     categoryUnavailable: 'Categorie indisponibilă',
     emptyTitle: 'Momentan nu sunt proiecte în această categorie.',
     emptyAction: 'Vezi tot portofoliul',
+    emptyAll: 'Lucrările apar aici în curând.',
   },
 
   project: {
@@ -59,10 +60,10 @@ const ro = {
   },
 
   info: {
-    metaTitle: 'Clienții noștri',
-    metaDescription: 'Ce spun clienții DianeDecor.',
-    title: 'Clienții noștri',
-    empty: 'În curând.',
+    metaTitle: 'Recenzii',
+    metaDescription: 'Recenziile clienților DianeDecor despre decorul nunților, cumetriilor și evenimentelor lor.',
+    title: 'Recenzii',
+    empty: 'Primele recenzii apar aici în curând.',
   },
 
   contact: {

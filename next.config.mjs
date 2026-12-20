@@ -57,6 +57,12 @@ const nextConfig = {
       // rescrierile de mai jos; cine o scrie de mână ajunge la adresa publică.
       { source: '/ro', destination: '/', permanent: true },
       { source: '/ro/:path*', destination: '/:path*', permanent: true },
+      // „Info” a devenit „Recenzii” la cererea studioului; adresa veche rămâne valabilă.
+      { source: '/info', destination: '/recenzii', permanent: true },
+      { source: '/ru/info', destination: '/ru/recenzii', permanent: true },
+      // Rubrica „Cununie în aer liber” a fost scoasă la cererea studioului.
+      { source: '/portofoliu/categorie/cununie-in-aer-liber', destination: '/portofoliu', permanent: true },
+      { source: '/ru/portofoliu/categorie/cununie-in-aer-liber', destination: '/ru/portofoliu', permanent: true },
       {
         source: '/ru/portofoliu',
         has: [{ type: 'query', key: 'categorie', value: '(?<categorySlug>.*)' }],
@@ -74,7 +80,7 @@ const nextConfig = {
       // readuse fără ca browserele să țină minte redirecționarea.
       ...[
         ['/servicii/:path*', '/portofoliu'],
-        ['/despre', '/info'],
+        ['/despre', '/recenzii'],
         ['/chirie-decor', '/contact'],
       ].flatMap(([source, destination]) => [
         { source, destination, permanent: false },

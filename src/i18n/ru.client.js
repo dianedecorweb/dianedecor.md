@@ -34,7 +34,7 @@ const ruClient = {
   nav: [
     { label: 'Главная', href: '/' },
     { label: 'Портфолио', href: '/portofoliu' },
-    { label: 'Инфо', href: '/info' },
+    { label: 'Отзывы', href: '/recenzii' },
     { label: 'Контакты', href: '/contact' },
   ],
 
