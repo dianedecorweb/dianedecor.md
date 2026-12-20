@@ -138,8 +138,8 @@ await page.evaluate(`(() => {
     setter.call(el, value)
     el.dispatchEvent(new Event('input', { bubbles: true }))
   }
-  setValue('#email', 'diane.decor.web@gmail.com')
-  setValue('#password', 'DDW2026*')
+  setValue('#email', ${JSON.stringify(ADMIN_EMAIL)})
+  setValue('#password', ${JSON.stringify(ADMIN_PASSWORD)})
   document.querySelector('form').requestSubmit()
   return true
 })()`)

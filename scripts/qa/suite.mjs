@@ -24,6 +24,14 @@ for (const line of fs.readFileSync(ENV_PATH, 'utf8').split('\n')) {
   if (m) env[m[1]] = m[2].replace(/^"|"$/g, '')
 }
 
+// Parola de admin nu stă în cod (depozitul e public): vine din QA_ADMIN_PASSWORD,
+// în mediu sau în .env.local, care nu ajunge pe GitHub.
+const ADMIN_PASSWORD = process.env.QA_ADMIN_PASSWORD ?? env.QA_ADMIN_PASSWORD
+if (!ADMIN_PASSWORD) {
+  console.error('Lipsește QA_ADMIN_PASSWORD (în mediu sau în .env.local).')
+  process.exit(1)
+}
+
 const results = []
 let group = ''
 
@@ -290,10 +298,10 @@ async function login(email, password) {
 
 for (const [label, email, password, expected] of [
   ['parolă greșită', env.ADMIN_EMAIL, 'gresit', 401],
-  ['email greșit', 'cineva@altundeva.md', 'DDW2026*', 401],
+  ['email greșit', 'cineva@altundeva.md', ADMIN_PASSWORD, 401],
   ['parola veche', 'admin@gmail.com', 'parola123', 401],
   ['câmpuri goale', '', '', 401],
-  ['parolă cu spațiu la final', env.ADMIN_EMAIL, 'DDW2026* ', 401],
+  ['parolă cu spațiu la final', env.ADMIN_EMAIL, `${ADMIN_PASSWORD} `, 401],
 ]) {
   const { status } = await login(email, password)
   check(`${label} → respins`, status === expected, `${status}`)
@@ -301,7 +309,7 @@ for (const [label, email, password, expected] of [
 
 let adminCookie = null
 {
-  const { status, cookie } = await login(env.ADMIN_EMAIL, 'DDW2026*')
+  const { status, cookie } = await login(env.ADMIN_EMAIL, ADMIN_PASSWORD)
   check('credențialele corecte → 200', status === 200, `${status}`)
   adminCookie = cookie?.split(';')[0] ?? null
   check('sesiunea vine ca httpOnly', /httponly/i.test(cookie ?? ''), '')
@@ -309,7 +317,7 @@ let adminCookie = null
 }
 
 {
-  const { status } = await login(env.ADMIN_EMAIL.toUpperCase(), 'DDW2026*')
+  const { status } = await login(env.ADMIN_EMAIL.toUpperCase(), ADMIN_PASSWORD)
   check('emailul nu e sensibil la majuscule', status === 200, `${status}`)
 }
 
