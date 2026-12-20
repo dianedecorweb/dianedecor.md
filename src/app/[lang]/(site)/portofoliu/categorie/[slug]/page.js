@@ -30,7 +30,7 @@ export async function generateMetadata({ params }) {
   return {
     // Prefixul ține titlul unic față de alte pagini cu același nume.
     title: t.portfolio.categoryMetaTitle(category.name),
-    description: t.portfolio.metaDescription,
+    description: t.portfolio.categoryMetaDescription(category.name),
     alternates: alternatesFor(lang, `/portofoliu/categorie/${category.slug}`),
   }
 }

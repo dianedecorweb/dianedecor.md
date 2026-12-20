@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
   const title = `${project.title} — ${project.category.name}`
   return {
     title,
-    description: t.portfolio.metaDescription,
+    description: t.portfolio.projectMetaDescription(project.title, project.category.name),
     alternates: alternatesFor(lang, `/portofoliu/${project.slug}`),
     openGraph: {
       type: 'article',

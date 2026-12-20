@@ -41,6 +41,9 @@ const ro = {
     title: 'Portofoliu',
     filterAria: 'Alege categoria',
     categoryMetaTitle: (name) => `Portofoliu: ${name}`,
+    // Doar pentru Google; pe pagină nu apare nicio descriere, cum a cerut studioul.
+    categoryMetaDescription: (name) => `${name}: decoruri realizate de DianeDecor în Chișinău și în toată Moldova. Fotografii din portofoliu.`,
+    projectMetaDescription: (title, category) => `${title}, ${category.toLowerCase()}: fotografii cu decorul realizat de DianeDecor, Chișinău.`,
     categoryUnavailable: 'Categorie indisponibilă',
     emptyTitle: 'Momentan nu sunt proiecte în această categorie.',
     emptyAction: 'Vezi tot portofoliul',

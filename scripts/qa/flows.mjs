@@ -5,9 +5,25 @@
  *   node flows.mjs
  */
 
+import fs from 'node:fs'
+
 import { connect, reporter } from './cdp.mjs'
 
 const BASE = process.env.BASE ?? 'http://localhost:3000'
+
+// Datele de admin vin din mediu sau din .env.local: depozitul e public.
+const env = {}
+for (const line of fs.readFileSync(new URL('../../.env.local', import.meta.url), 'utf8').split(/\r?\n/)) {
+  const m = line.match(/^([A-Z0-9_]+)=(.*)$/)
+  if (m) env[m[1]] = m[2].replace(/^"|"$/g, '')
+}
+const ADMIN_EMAIL = process.env.QA_ADMIN_EMAIL ?? env.ADMIN_EMAIL
+const ADMIN_PASSWORD = process.env.QA_ADMIN_PASSWORD ?? env.QA_ADMIN_PASSWORD
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('Lipsește ADMIN_EMAIL sau QA_ADMIN_PASSWORD (în mediu sau în .env.local).')
+  process.exit(1)
+}
+
 const page = await connect()
 const report = reporter()
 

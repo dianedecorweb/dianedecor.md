@@ -39,6 +39,9 @@ const ru = {
     title: 'Портфолио',
     filterAria: 'Выберите категорию',
     categoryMetaTitle: (name) => `Портфолио: ${name}`,
+    // Doar pentru Google; pe pagină nu apare nicio descriere.
+    categoryMetaDescription: (name) => `${name}: декор от DianeDecor в Кишинёве и по всей Молдове. Фотографии из портфолио.`,
+    projectMetaDescription: (title, category) => `${title}, ${category.toLowerCase()}: фотографии декора от DianeDecor, Кишинёв.`,
     categoryUnavailable: 'Категория недоступна',
     emptyTitle: 'В этой категории пока нет проектов.',
     emptyAction: 'Смотреть всё портфолио',

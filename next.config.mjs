@@ -95,8 +95,12 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/', destination: '/ro' },
+      // Preîncărcarea primei pagini cere /index.segments/...; regula generală de
+      // mai jos o trimitea la /ro/index.segments (404), iar fișierul real e
+      // /ro.segments. Fără asta, logo-ul și „Acasă” reîncărcau toată pagina.
+      { source: '/index.segments/:rest*', destination: '/ro.segments/:rest*' },
       {
-        source: '/:path((?!ru(?:/|$)|ro(?:/|$)|admin(?:/|$)|api(?:/|$)|_next(?:/|$)).+)',
+        source: '/:path((?!ru(?:/|$)|ro(?:/|$)|admin(?:/|$)|api(?:/|$)|_next(?:/|$)|index\\.segments(?:/|$)).+)',
         destination: '/ro/:path',
       },
     ]
