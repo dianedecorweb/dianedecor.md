@@ -27,8 +27,14 @@ export const siteConfig = {
   founded: 2016,
 }
 
+/** Domeniul final; dianedecor.md face 308 spre www, deci canonicul e www. */
+export const PRODUCTION_URL = 'https://www.dianedecor.md'
+
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  // Pe producția Vercel domeniul e fix: o variabilă rămasă pe adresa .vercel.app
+  // ar trimite Google spre copia tehnică. Preview-urile și local folosesc .env.
+  if (process.env.VERCEL_ENV === 'production') return PRODUCTION_URL
+  return (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
 }
 
 export const navigation = [
