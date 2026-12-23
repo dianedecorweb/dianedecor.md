@@ -28,7 +28,8 @@ const ro = {
 
   home: {
     heroEyebrow: 'Decor pentru evenimente · Chișinău',
-    heroTitle: 'Decor pentru nunți, cumetrii și evenimente',
+    heroTitle: 'Creăm decoruri care transformă momentele în amintiri.',
+    heroText: 'Design floral și decor pentru nunți, cumetrii și evenimente speciale.',
     heroPortfolio: 'Vezi portofoliul',
     heroContact: 'Contacte',
     seeAll: 'Vezi toate',

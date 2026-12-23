@@ -61,14 +61,14 @@ await page.goto(`${BASE}/`, 2200)
   report.check('destul de mare ca să se citească', box?.height >= 44, `${box?.height}px înălțime`)
 
   const filter = await page.evaluate(`getComputedStyle(document.querySelector('header img.site-logo')).filter`)
-  report.check('inversat peste fotografie', filter.includes('invert'), filter)
+  report.check('la culorile lui peste fotografie', filter === 'none', filter)
 
   const tones = await averageColor(box)
-  // Desenul inversat trebuie să fie aproape alb; fotografia din spate e închisă.
+  // Desenul e negru; fotografia din spate e luminoasă.
   report.check(
-    'desenul e luminos peste fotografia întunecată',
-    tones.luminos > 200 && tones.luminos - tones.intunecat > 90,
-    `desen ${tones.luminos}, fundal ${tones.intunecat}`
+    'desenul e închis peste fotografia luminoasă',
+    tones.intunecat < 120 && tones.luminos - tones.intunecat > 90,
+    `desen ${tones.intunecat}, fundal ${tones.luminos}`
   )
 }
 
@@ -115,13 +115,13 @@ report.group('Logo în subsol')
 // ─────────────────────────────────────────── fotografia de hero
 report.group('Fotografia de hero, pe fiecare lățime')
 for (const [name, width, height, expected] of [
-  ['telefon mic', 360, 800, 'hero-portret'],
-  ['iPhone 14', 390, 844, 'hero-portret'],
-  ['iPhone Pro Max', 430, 932, 'hero-portret'],
-  ['tabletă verticală', 768, 1024, 'hero-portret'],
-  ['tabletă orizontală', 1024, 768, 'hero.jpg'],
-  ['laptop', 1280, 800, 'hero.jpg'],
-  ['desktop', 1920, 1080, 'hero.jpg'],
+  ['telefon mic', 360, 800, 'hero-flori-portret'],
+  ['iPhone 14', 390, 844, 'hero-flori-portret'],
+  ['iPhone Pro Max', 430, 932, 'hero-flori-portret'],
+  ['tabletă verticală', 768, 1024, 'hero-flori-portret'],
+  ['tabletă orizontală', 1024, 768, 'hero-flori.jpg'],
+  ['laptop', 1280, 800, 'hero-flori.jpg'],
+  ['desktop', 1920, 1080, 'hero-flori.jpg'],
 ]) {
   await page.device(width, height, 2)
   await page.goto(`${BASE}/`, 1800)

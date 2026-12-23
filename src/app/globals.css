@@ -232,43 +232,12 @@
   color: var(--color-ink);
 }
 
+/* Fotografia de pe prima pagină e luminoasă, deci antetul rămâne închis la
+   culoare și peste ea; dispare doar fundalul. */
 body:has(#hero) .site-header {
   background-color: transparent;
   backdrop-filter: none;
   border-bottom-color: transparent;
-  color: var(--color-ivory);
-}
-
-/* Logo-ul e desen liniar negru pe transparent. Peste fotografia întunecată a
-   hero-ului nu s-ar vedea deloc, așa că îl inversăm în alb — aceeași comutare
-   pe care o face și restul antetului, din aceeași regulă, ca să nu poată
-   rămâne desincronizate. */
-body:has(#hero) .site-header .site-logo {
-  filter: brightness(0) invert(1);
-}
-
-html[data-scrolled='true'] body:has(#hero) .site-header .site-logo {
-  filter: none;
-}
-
-/* Over the hero everything in the header is ivory, hover included: the accent
-   brown is unreadable on a dark photograph. */
-body:has(#hero) .site-header a:hover {
-  color: color-mix(in srgb, var(--color-ivory) 75%, transparent);
-}
-
-html[data-scrolled='true'] body:has(#hero) .site-header a:hover {
-  color: var(--color-accent-deep);
-}
-
-body:has(#hero) .site-header .header-cta {
-  background-color: var(--color-ivory);
-  color: var(--color-ink);
-}
-
-body:has(#hero) .site-header .header-cta:hover {
-  background-color: var(--color-accent);
-  color: var(--color-ivory);
 }
 
 html[data-scrolled='true'] body:has(#hero) .site-header {
@@ -276,16 +245,6 @@ html[data-scrolled='true'] body:has(#hero) .site-header {
   backdrop-filter: blur(4px);
   border-bottom-color: var(--color-line);
   color: var(--color-ink);
-}
-
-html[data-scrolled='true'] body:has(#hero) .site-header .header-cta {
-  background-color: var(--color-ink);
-  color: var(--color-ivory);
-}
-
-html[data-scrolled='true'] body:has(#hero) .site-header .header-cta:hover {
-  background-color: var(--color-accent-deep);
-  color: var(--color-ivory);
 }
 
 /* Below lg the header is fully opaque. The 95% tint plus backdrop blur is a
@@ -313,13 +272,54 @@ html[data-route^='/contact'] .site-nav [data-nav='/contact'] {
   text-underline-offset: 4px;
 }
 
-/* Over the hero the whole header is ivory, so the active mark waits for scroll. */
-body:has(#hero) .site-header .site-nav [data-nav] {
-  color: inherit;
+/* Voal ivoriu peste fotografia de pe prima pagină: textul închis la culoare
+   trebuie să se citească la fel peste draperie și peste flori. */
+.hero-veil {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-ivory) 72%, transparent),
+    color-mix(in srgb, var(--color-ivory) 58%, transparent) 55%,
+    transparent 85%
+  );
 }
 
-html[data-scrolled='true'] body:has(#hero) .site-header .site-nav [data-nav='/'] {
-  color: var(--color-accent-deep);
+@media (min-width: 1024px) {
+  .hero-veil {
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-ivory) 60%, transparent), transparent 22%),
+      radial-gradient(
+        ellipse 56% 62% at 50% 52%,
+        color-mix(in srgb, var(--color-ivory) 86%, transparent) 45%,
+        transparent
+      );
+  }
+}
+
+/* Linii subțiri de o parte și de alta a textului mic de deasupra titlului. */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* Pe telefon textul trebuie să încapă pe un rând, cu tot cu linii. */
+@media (max-width: 639px) {
+  .hero-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  flex: 0 1 auto;
+  width: clamp(1rem, 6vw, 3.5rem);
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.45;
 }
 
 /* Panoul „Contactele noastre" urcă scurt din butonul care l-a deschis. */

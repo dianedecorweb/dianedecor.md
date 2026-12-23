@@ -3,7 +3,7 @@ import Hero from '@/components/home/Hero'
 import Section from '@/components/layout/Section'
 import SectionHeading from '@/components/layout/SectionHeading'
 import ProjectGrid from '@/components/portfolio/ProjectGrid'
-import JsonLd, { localBusinessSchema } from '@/components/seo/JsonLd'
+import JsonLd, { localBusinessSchema, websiteSchema } from '@/components/seo/JsonLd'
 import Button from '@/components/ui/Button'
 import { getDictionary } from '@/i18n'
 import { alternatesFor } from '@/i18n/config'
@@ -23,6 +23,7 @@ export default async function HomePage({ params }) {
 
   return (
     <>
+      <JsonLd data={websiteSchema(t)} />
       <JsonLd data={localBusinessSchema(t)} />
 
       <Hero t={t} />

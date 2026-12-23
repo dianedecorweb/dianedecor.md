@@ -3,6 +3,7 @@
  * ecranelor de birou: scroll orizontal, ținte de atins prea mici, text prea mic.
  *
  *   node devices.mjs
+ *   SHARD=1/3 node devices.mjs   (doar o treime din dispozitive; una după alta, în paralel imaginile nu apucă să se încarce)
  */
 
 import { connect, reporter, firstProjectPath } from './cdp.mjs'
@@ -108,7 +109,8 @@ const AUDIT = `(() => {
 const page = await connect()
 const report = reporter()
 
-for (const [name, width, height, scale] of DEVICES) {
+const [shard, shards] = (process.env.SHARD ?? '1/1').split('/').map(Number)
+for (const [name, width, height, scale] of DEVICES.filter((_, i) => i % shards === shard - 1)) {
   report.group(`${name} — ${width}×${height} @${scale}x`)
   await page.device(width, height, scale)
 

@@ -24,8 +24,8 @@ export function localBusinessSchema(t) {
     url: `${siteUrl}${localePath(t.lang, '/')}`,
     telephone: siteConfig.phoneHref.replace('tel:', ''),
     email: siteConfig.email,
+    logo: `${siteUrl}/icon-512.png`,
     image: `${siteUrl}/images/og-image.jpg`,
-    priceRange: 'MDL',
     areaServed: {
       '@type': 'Country',
       name: t.meta.country,
@@ -38,6 +38,22 @@ export function localBusinessSchema(t) {
     },
     openingHours: 'Mo-Fr 09:00-18:00',
     sameAs: [siteConfig.socials.instagram, siteConfig.socials.facebook],
+  }
+}
+
+/** De aici ia Google numele afișat deasupra rezultatului, în loc de domeniu. */
+export function websiteSchema(t) {
+  const siteUrl = getSiteUrl()
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: siteConfig.name,
+    alternateName: ['Diane Decor', 'dianedecor.md'],
+    url: `${siteUrl}/`,
+    inLanguage: t.lang,
+    publisher: { '@id': `${siteUrl}/#studio` },
   }
 }
 

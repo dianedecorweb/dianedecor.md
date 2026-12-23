@@ -29,14 +29,8 @@ export async function generateMetadata({ params }) {
     title: { default: meta.title, template: `%s | ${siteConfig.name}` },
     description: meta.description,
     applicationName: siteConfig.name,
-    // icon.png și apple-icon.png din src/app sunt preluate automat de Next; aici
-    // rămân doar mărimile suplimentare pentru Android și pentru ecranul de start.
-    icons: {
-      icon: [
-        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-        { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-      ],
-    },
+    // Iconițele (favicon.ico, icon.png, apple-icon.png) vin din src/app. Un câmp
+    // `icons` aici le-ar înlocui pe toate, inclusiv pe cea de iPhone.
     openGraph: {
       type: 'website',
       locale: meta.locale,

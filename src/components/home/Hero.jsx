@@ -6,12 +6,12 @@ import Button from '@/components/ui/Button'
 const heroImage = { alt: '', sizes: '100vw', quality: 75 }
 const {
   props: { srcSet: desktopSrcSet },
-} = getImageProps({ ...heroImage, src: '/images/hero.jpg', width: 2400, height: 1350 })
+} = getImageProps({ ...heroImage, src: '/images/hero-flori.jpg', width: 2400, height: 1350 })
 const { props: mobileImage } = getImageProps({
   ...heroImage,
-  src: '/images/hero-portret.jpg',
+  src: '/images/hero-flori-portret.jpg',
   width: 1200,
-  height: 2000,
+  height: 2054,
 })
 
 export default function Hero({ t }) {
@@ -19,7 +19,7 @@ export default function Hero({ t }) {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative -mt-20 flex min-h-svh items-center overflow-hidden bg-ink pt-20"
+      className="relative -mt-20 flex min-h-svh items-start overflow-hidden bg-ivory pt-20 lg:items-center"
     >
       {/*
         Două cadre ale aceleiași fotografii, nu unul singur întins.
@@ -30,7 +30,7 @@ export default function Hero({ t }) {
         mai bine de jumătate din panoramă. `<picture>` alege unul singur, deci nu se descarcă amândouă.
       */}
       {/* Prin optimizatorul de imagini: WebP la lățimea ecranului, nu JPEG-ul
-          întreg de 156 KB, care era imaginea care întârzia cel mai mult prima pagină. */}
+          întreg: e imaginea care întârzie cel mai mult prima pagină. */}
       <picture>
         <source media="(min-width: 1024px)" srcSet={desktopSrcSet} sizes="100vw" />
         <img
@@ -38,24 +38,26 @@ export default function Hero({ t }) {
           alt=""
           fetchPriority="high"
           loading="eager"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-top"
         />
       </picture>
-      <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
+      <div aria-hidden="true" className="hero-veil absolute inset-0" />
 
-      <Container className="relative py-16 md:py-20">
-        <div className="flex max-w-3xl flex-col gap-6">
-          <p className="eyebrow text-ivory/70">{t.home.heroEyebrow}</p>
+      <Container className="relative py-12 sm:py-20 lg:py-16">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+          <p className="hero-eyebrow eyebrow text-ink-soft">{t.home.heroEyebrow}</p>
 
-          <h1 id="hero-title" className="text-ivory">
+          <h1 id="hero-title" className="text-balance">
             {t.home.heroTitle}
           </h1>
 
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-            <Button href="/portofoliu" variant="inverse">
+          <p className="max-w-md text-balance text-lg text-ink-soft">{t.home.heroText}</p>
+
+          <div className="mt-2 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+            <Button href="/portofoliu" variant="primary">
               {t.home.heroPortfolio}
             </Button>
-            <Button href="/contact" variant="light">
+            <Button href="/contact" variant="secondary" className="bg-ivory/70">
               {t.home.heroContact}
             </Button>
           </div>
