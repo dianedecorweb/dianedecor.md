@@ -22,7 +22,7 @@ export const contactChannels = (t, { withOffer = false } = {}) => [
     shortLabel: t.callWithNumber(siteConfig.phone),
     detail: siteConfig.phone,
     icon: Phone,
-    tone: 'bg-pastel-sage hover:bg-pastel-sage-deep',
+    tone: 'bg-beige-1 text-ink hover:bg-beige-2',
   },
   {
     key: 'instagram',
@@ -30,7 +30,7 @@ export const contactChannels = (t, { withOffer = false } = {}) => [
     label: t.instagram,
     detail: `@${instagramHandle}`,
     icon: InstagramIcon,
-    tone: 'bg-pastel-rose hover:bg-pastel-rose-deep',
+    tone: 'bg-beige-2 text-ink hover:bg-beige-3',
     external: true,
   },
   {
@@ -39,7 +39,7 @@ export const contactChannels = (t, { withOffer = false } = {}) => [
     label: t.whatsapp,
     detail: siteConfig.phone,
     icon: WhatsAppIcon,
-    tone: 'bg-pastel-mint hover:bg-pastel-mint-deep',
+    tone: 'bg-beige-3 text-ink hover:bg-beige-4',
     external: true,
   },
   {
@@ -48,7 +48,7 @@ export const contactChannels = (t, { withOffer = false } = {}) => [
     label: t.viber,
     detail: siteConfig.phone,
     icon: ViberIcon,
-    tone: 'bg-pastel-lilac hover:bg-pastel-lilac-deep',
+    tone: 'bg-beige-4 text-ink hover:bg-beige-5',
   },
   ...(withOffer
     ? [
@@ -58,7 +58,7 @@ export const contactChannels = (t, { withOffer = false } = {}) => [
           label: t.offer,
           detail: t.offerDetail,
           icon: Send,
-          tone: 'bg-pastel-sand hover:bg-pastel-sand-deep',
+          tone: 'bg-accent-deep text-ivory hover:bg-ink',
           internal: true,
         },
       ]

@@ -144,7 +144,7 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
   if (status === 'success') {
     return (
       <div className="flex flex-col items-start gap-5 border border-line bg-paper p-8">
-        <CircleCheck size={32} strokeWidth={1.25} aria-hidden="true" className="text-sage" />
+        <CircleCheck size={32} strokeWidth={1.25} aria-hidden="true" className="text-accent-deep" />
         <h2 className="text-2xl">{t.successTitle}</h2>
         <p className="text-ink-soft" role="status">
           {t.messages.success}
@@ -245,7 +245,7 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
           <Input {...fieldProps('eventDate')} type="date" className="mt-2" />
           <FieldError id="eventDate-error">{errors.eventDate}</FieldError>
           {!errors.eventDate && booked === false ? (
-            <p role="status" className="mt-2 flex items-center gap-2 text-sm text-sage">
+            <p role="status" className="mt-2 flex items-center gap-2 text-sm text-accent-deep">
               <CalendarCheck size={16} aria-hidden="true" />
               {t.dateFree}
             </p>

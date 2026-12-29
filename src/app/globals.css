@@ -21,17 +21,13 @@
   /* Field border: 3.1:1 on --ivory, for WCAG 1.4.11 compliance. */
   --color-field-line: #B4A996;
 
-  /* Pastelate pentru butoanele de contact. Textul ink peste ele trece de 12:1. */
-  --color-pastel-sage: #e2ebdc;
-  --color-pastel-sage-deep: #d4e1cc;
-  --color-pastel-rose: #f6e1e8;
-  --color-pastel-rose-deep: #eed0da;
-  --color-pastel-mint: #dcefe4;
-  --color-pastel-mint-deep: #cbe6d6;
-  --color-pastel-lilac: #e9e3f3;
-  --color-pastel-lilac-deep: #ddd4ec;
-  --color-pastel-sand: #f3e9dc;
-  --color-pastel-sand-deep: #eadcc9;
+  /* Butoanele de contact, de la bej deschis la caramel, cum a cerut studioul.
+     Textul ink trece de 7:1 și peste cea mai închisă. */
+  --color-beige-1: #f1e8dc;
+  --color-beige-2: #e6d8c5;
+  --color-beige-3: #d9c5ab;
+  --color-beige-4: #c9b08f;
+  --color-beige-5: #bda17d;
 
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

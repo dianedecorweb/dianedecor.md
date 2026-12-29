@@ -18,9 +18,9 @@ export default function ChannelButtons({ source, className }) {
             <ChannelLink
               channel={channel}
               source={source}
-              className={`flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-medium text-ink transition-colors duration-200 ease-out ${channel.tone}`}
+              className={`flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-medium transition-colors duration-200 ease-out ${channel.tone}`}
             >
-              <Icon size={19} aria-hidden="true" className="shrink-0 text-ink-soft" />
+              <Icon size={19} aria-hidden="true" className="shrink-0 opacity-75" />
               {channel.shortLabel ?? channel.label}
             </ChannelLink>
           </li>

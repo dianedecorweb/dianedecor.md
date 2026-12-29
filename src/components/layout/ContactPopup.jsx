@@ -81,7 +81,7 @@ export default function ContactPopup() {
         <Heart
           size={18}
           aria-hidden="true"
-          className="mx-auto mt-3 fill-pastel-rose-deep text-[#c98fa2]"
+          className="mx-auto mt-3 fill-beige-3 text-accent"
         />
 
         <ul className="mt-6 flex flex-col gap-3">
@@ -93,9 +93,9 @@ export default function ContactPopup() {
                   channel={channel}
                   source="fereastra"
                   onClick={close}
-                  className={`flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-medium text-ink transition-colors duration-200 ease-out ${channel.tone}`}
+                  className={`flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-6 text-[0.95rem] font-medium transition-colors duration-200 ease-out ${channel.tone}`}
                 >
-                  <Icon size={19} aria-hidden="true" className="shrink-0 text-ink-soft" />
+                  <Icon size={19} aria-hidden="true" className="shrink-0 opacity-75" />
                   {channel.shortLabel ?? channel.label}
                 </ChannelLink>
               </li>

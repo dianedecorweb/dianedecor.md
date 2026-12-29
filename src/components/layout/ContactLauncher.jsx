@@ -70,12 +70,12 @@ export default function ContactLauncher() {
                     channel={channel}
                     source="buton"
                     onClick={close}
-                    className={`flex min-h-14 w-full items-center gap-3 rounded-md px-4 py-3 text-ink transition-colors duration-200 ease-out ${channel.tone}`}
+                    className={`flex min-h-14 w-full items-center gap-3 rounded-md px-4 py-3 transition-colors duration-200 ease-out ${channel.tone}`}
                   >
-                    <Icon size={20} className="shrink-0 text-ink-soft" aria-hidden="true" />
+                    <Icon size={20} className="shrink-0 opacity-75" aria-hidden="true" />
                     <span className="flex min-w-0 flex-col">
                       <span className="text-sm font-medium">{channel.label}</span>
-                      <span className="truncate text-xs text-ink-soft">{channel.detail}</span>
+                      <span className="truncate text-xs opacity-85">{channel.detail}</span>
                     </span>
                   </ChannelLink>
                 </li>
