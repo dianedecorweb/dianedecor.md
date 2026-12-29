@@ -68,6 +68,12 @@ export function ContactFormFromUrl() {
   return <ContactForm initialEventType={initialEventType} source={params.get('din') ?? 'site'} />
 }
 
+/** Butonul de trimitere e jos; pe telefon, ce apare mai sus rămânea nevăzut. */
+const showAndFocus = (element) => {
+  element?.focus({ preventScroll: true })
+  element?.scrollIntoView({ block: 'center' })
+}
+
 export default function ContactForm({ initialEventType = '', source = 'site' }) {
   const { lang, form: t } = useDictionary()
   const [values, setValues] = useState({
@@ -80,10 +86,20 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
   const [bannerMessage, setBannerMessage] = useState(null)
   // Set after mount: reading the clock during render is not a pure operation.
   const renderedAtRef = useRef(null)
+  const formRef = useRef(null)
+  const submittedRef = useRef(false)
 
   useEffect(() => {
     renderedAtRef.current = Date.now()
   }, [])
+
+  // După o trimitere respinsă, arată prima problemă. Abia aici, nu în
+  // handleSubmit: câmpurile sunt dezactivate până la redesenare.
+  useEffect(() => {
+    if (status !== 'idle' || !submittedRef.current) return
+    submittedRef.current = false
+    showAndFocus(formRef.current?.querySelector('[role="alert"], [aria-invalid="true"]'))
+  }, [status])
 
   // Schema dă mesajele în română; pe /ru se înlocuiesc cu traducerea lor.
   const localize = (fieldErrors) =>
@@ -109,6 +125,7 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
 
     setBannerMessage(null)
     setStatus('pending')
+    submittedRef.current = true
 
     const fieldErrors = localize(await validate(values))
     if (fieldErrors) {
@@ -127,6 +144,7 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
       const body = await response.json()
 
       if (response.ok && body.ok) {
+        submittedRef.current = false
         setStatus('success')
         return
       }
@@ -143,7 +161,11 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col items-start gap-5 border border-line bg-paper p-8">
+      <div
+        ref={showAndFocus}
+        tabIndex={-1}
+        className="flex flex-col items-start gap-5 border border-line bg-paper p-8 outline-none"
+      >
         <CircleCheck size={32} strokeWidth={1.25} aria-hidden="true" className="text-accent-deep" />
         <h2 className="text-2xl">{t.successTitle}</h2>
         <p className="text-ink-soft" role="status">
@@ -179,7 +201,7 @@ export default function ContactForm({ initialEventType = '', source = 'site' }) 
   })
 
   return (
-    <form onSubmit={handleSubmit} noValidate method="post" action="/contact" className="relative flex flex-col gap-8">
+    <form ref={formRef} onSubmit={handleSubmit} noValidate method="post" action="/contact" className="relative flex flex-col gap-8">
       {bannerMessage ? (
         <p
           role="alert"

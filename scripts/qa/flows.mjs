@@ -142,6 +142,10 @@ report.check(
   (await page.evaluate(`document.querySelector('#guestCount')?.inputMode`)) === 'numeric'
 )
 
+await page.evaluate(`document.querySelector('main form').requestSubmit()`)
+await page.wait(1200)
+report.check('trimis gol, duce la primul câmp greșit', (await page.evaluate('document.activeElement.id')) === 'name')
+
 // ──────────────────────────────────────────── admin
 report.group('Admin — autentificare și meniu lateral')
 // Profilul de browser păstrează cookie-urile între rulări; fără curățare,
