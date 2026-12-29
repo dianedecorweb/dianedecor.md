@@ -99,7 +99,7 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Bara mobilă, cu declanșatorul panoului */}
-      <div className="flex h-16 items-center justify-between border-b border-line bg-paper px-5 lg:hidden">
+      <header className="flex h-16 items-center justify-between border-b border-line bg-paper px-5 lg:hidden">
         <Link href="/admin" className="inline-flex min-h-11 items-center">
           <Logo variant="dark" className="h-9 sm:h-9" />
         </Link>
@@ -114,7 +114,7 @@ export default function AdminSidebar() {
         >
           <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
         </button>
-      </div>
+      </header>
 
       {/* Coloana fixă, de la lg în sus */}
       {/*

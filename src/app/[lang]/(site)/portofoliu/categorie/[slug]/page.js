@@ -63,6 +63,7 @@ export default async function PortfolioCategoryPage({ params }) {
         </div>
 
         <div className="mt-12">
+          <h2 className="sr-only">{t.portfolio.title}</h2>
           {projects.length > 0 ? (
             <ProjectGrid projects={projects} t={t} />
           ) : (
