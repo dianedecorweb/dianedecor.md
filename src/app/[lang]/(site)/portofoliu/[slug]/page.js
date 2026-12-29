@@ -55,6 +55,7 @@ export default async function ProjectPage({ params }) {
   const crumbs = [
     { label: t.common.home, href: '/' },
     { label: t.portfolio.title, href: '/portofoliu' },
+    { label: project.category.name, href: `/portofoliu/categorie/${project.category.slug}` },
     { label: project.title, href: `/portofoliu/${project.slug}` },
   ]
 
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }) {
 
       <Container className="pb-20 md:pb-28">
         <h2 className="sr-only">{t.project.gallery}</h2>
-        <Lightbox images={project.images} projectTitle={project.title} />
+        <Lightbox images={project.images} projectTitle={`${project.title}, ${project.category.name.toLowerCase()}`} />
       </Container>
 
       {neighbours.previous || neighbours.next ? (

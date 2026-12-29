@@ -34,7 +34,7 @@ const roClient = {
     home: 'Acasă',
     backHome: 'Înapoi la pagina principală',
     writeUs: 'Scrie-ne',
-    projectPhotoAlt: (title) => `Decor DianeDecor — ${title}`,
+    projectPhotoAlt: (title, category) => `${category}: ${title}, decor DianeDecor`,
   },
 
   testimonials: {

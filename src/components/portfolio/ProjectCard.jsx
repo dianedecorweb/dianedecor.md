@@ -11,7 +11,7 @@ export default function ProjectCard({ project, t, eager = false, high = false, s
       <div className="relative aspect-[4/5] overflow-hidden bg-line">
         <Image
           src={project.coverImage}
-          alt={t.common.projectPhotoAlt(project.title)}
+          alt={t.common.projectPhotoAlt(project.title, project.category.name)}
           fill
           sizes={sizes}
           quality={85}

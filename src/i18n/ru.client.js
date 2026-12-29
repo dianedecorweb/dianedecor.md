@@ -43,7 +43,7 @@ const ruClient = {
     home: 'Главная',
     backHome: 'Вернуться на главную',
     writeUs: 'Напишите нам',
-    projectPhotoAlt: (title) => `Декор DianeDecor — ${title}`,
+    projectPhotoAlt: (title, category) => `${category}: ${title}, декор DianeDecor`,
   },
 
   testimonials: {

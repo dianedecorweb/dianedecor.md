@@ -5,9 +5,10 @@ import CtaBand from '@/components/home/CtaBand'
 import Container from '@/components/layout/Container'
 import CategoryFilter from '@/components/portfolio/CategoryFilter'
 import ProjectGrid from '@/components/portfolio/ProjectGrid'
+import JsonLd, { breadcrumbSchema } from '@/components/seo/JsonLd'
 import EmptyState from '@/components/ui/EmptyState'
 import { getDictionary } from '@/i18n'
-import { alternatesFor } from '@/i18n/config'
+import { pageMetadata } from '@/i18n/metadata'
 import { getCategories, getProjectsByCategory } from '@/lib/queries'
 
 // ISR: paginile publice se regenerează la 5 minute după prima cerere care le găsește expirate.
@@ -27,12 +28,10 @@ export async function generateMetadata({ params }) {
 
   if (!category) return { title: t.portfolio.categoryUnavailable }
 
-  return {
-    // Prefixul ține titlul unic față de alte pagini cu același nume.
-    title: t.portfolio.categoryMetaTitle(category.name),
-    description: t.portfolio.categoryMetaDescription(category.name),
-    alternates: alternatesFor(lang, `/portofoliu/categorie/${category.slug}`),
-  }
+  return pageMetadata(lang, `/portofoliu/categorie/${category.slug}`, {
+    title: t.portfolio.categoryMetaTitle(category),
+    description: t.portfolio.categoryMetaDescription(category),
+  })
 }
 
 export default async function PortfolioCategoryPage({ params }) {
@@ -46,8 +45,16 @@ export default async function PortfolioCategoryPage({ params }) {
   const category = categories.find((entry) => entry.slug === slug)
   if (!category) notFound()
 
+  const crumbs = [
+    { label: t.common.home, href: '/' },
+    { label: t.portfolio.title, href: '/portofoliu' },
+    { label: category.name, href: `/portofoliu/categorie/${category.slug}` },
+  ]
+
   return (
     <>
+      <JsonLd data={breadcrumbSchema(crumbs, lang)} />
+
       <Container className="pt-16 pb-20 md:pt-20 md:pb-28">
         <h1 className="text-center">{category.name}</h1>
 

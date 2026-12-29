@@ -8,12 +8,23 @@ import roClient from './ro.client'
  * studioului: titluri și date de contact, fără descrieri de întreținut.
  * ru.js are exact aceeași formă.
  */
+// Cum caută lumea pe Google fiecare categorie; categoriile noi din panou primesc forma generală.
+const categorySearchNames = {
+  nunti: 'Decor nunți',
+  cumetrii: 'Decor cumetrii și botezuri',
+  aniversari: 'Decor aniversări și zile de naștere',
+  'decor-de-craciun': 'Decor de Crăciun',
+  'evenimente-corporative': 'Decor evenimente corporative',
+  'cerere-in-casatorie': 'Decor cerere în căsătorie',
+}
+const searchName = ({ slug, name }) => categorySearchNames[slug] ?? `Decor ${name.toLowerCase()}`
+
 const ro = {
   ...roClient,
 
   meta: {
-    title: `${siteConfig.name} — decor pentru evenimente în Chișinău`,
-    description: 'Decor pentru nunți, cumetrii și evenimente în Chișinău și în toată Moldova.',
+    title: `Decor nunți, cumetrii și evenimente în Chișinău | ${siteConfig.name}`,
+    description: `Studio de decor în Chișinău: design floral și decor pentru nunți, cumetrii, aniversări și cereri în căsătorie, în toată Moldova. Cere o ofertă: ${siteConfig.phone}.`,
     locale: 'ro_MD',
     country: 'Republica Moldova',
   },
@@ -37,13 +48,13 @@ const ro = {
   },
 
   portfolio: {
-    metaTitle: 'Portofoliu',
-    metaDescription: 'Nunți, cumetrii și evenimente decorate de DianeDecor.',
+    metaTitle: 'Portofoliu decor nunți și evenimente în Chișinău',
+    metaDescription: 'Fotografii cu nunți, cumetrii, aniversări și evenimente corporative decorate de DianeDecor în Chișinău și în toată Moldova.',
     title: 'Portofoliu',
     filterAria: 'Alege categoria',
-    categoryMetaTitle: (name) => `Portofoliu: ${name}`,
+    categoryMetaTitle: (category) => `${searchName(category)} în Chișinău`,
     // Doar pentru Google; pe pagină nu apare nicio descriere, cum a cerut studioul.
-    categoryMetaDescription: (name) => `${name}: decoruri realizate de DianeDecor în Chișinău și în toată Moldova. Fotografii din portofoliu.`,
+    categoryMetaDescription: (category) => `${searchName(category)} în Chișinău și în toată Moldova, de la DianeDecor. Vezi fotografii din portofoliu și cere o ofertă: ${siteConfig.phone}.`,
     projectMetaDescription: (title, category) => `${title}, ${category.toLowerCase()}: fotografii cu decorul realizat de DianeDecor, Chișinău.`,
     categoryUnavailable: 'Categorie indisponibilă',
     emptyTitle: 'Momentan nu sunt proiecte în această categorie.',
@@ -61,14 +72,14 @@ const ro = {
   },
 
   info: {
-    metaTitle: 'Recenzii',
+    metaTitle: 'Recenzii clienți decor evenimente',
     metaDescription: 'Recenziile clienților DianeDecor despre decorul nunților, cumetriilor și evenimentelor lor.',
     title: 'Recenzii',
     empty: 'Primele recenzii apar aici în curând.',
   },
 
   contact: {
-    metaTitle: 'Contacte',
+    metaTitle: 'Contacte studio decor în Chișinău',
     metaDescription: `Adresa: ${siteConfig.address}. Program: ${siteConfig.workingHours}. Telefon: ${siteConfig.phone}.`,
     title: 'Contacte',
     address: 'Adresa oficiului',

@@ -4,7 +4,7 @@ import CategoryFilter from '@/components/portfolio/CategoryFilter'
 import ProjectGrid from '@/components/portfolio/ProjectGrid'
 import { getDictionary } from '@/i18n'
 import { Link } from '@/i18n/client'
-import { alternatesFor } from '@/i18n/config'
+import { pageMetadata } from '@/i18n/metadata'
 import { getCategories, getProjectsByCategory } from '@/lib/queries'
 
 // ISR: paginile publice se regenerează la 5 minute după prima cerere care le găsește expirate.
@@ -13,11 +13,7 @@ export const revalidate = 300
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = getDictionary(lang)
-  return {
-    title: t.portfolio.metaTitle,
-    description: t.portfolio.metaDescription,
-    alternates: alternatesFor(lang, '/portofoliu'),
-  }
+  return pageMetadata(lang, '/portofoliu', { title: t.portfolio.metaTitle, description: t.portfolio.metaDescription })
 }
 
 /**

@@ -4,18 +4,15 @@ import { Suspense } from 'react'
 import ContactDetails from '@/components/contact/ContactDetails'
 import ContactForm, { ContactFormFromUrl } from '@/components/contact/ContactForm'
 import Container from '@/components/layout/Container'
+import JsonLd, { localBusinessSchema } from '@/components/seo/JsonLd'
 import { getDictionary } from '@/i18n'
-import { alternatesFor } from '@/i18n/config'
+import { pageMetadata } from '@/i18n/metadata'
 import { siteConfig } from '@/lib/site-config'
 
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = getDictionary(lang)
-  return {
-    title: t.contact.metaTitle,
-    description: t.contact.metaDescription,
-    alternates: alternatesFor(lang, '/contact'),
-  }
+  return pageMetadata(lang, '/contact', { title: t.contact.metaTitle, description: t.contact.metaDescription })
 }
 
 /**
@@ -27,6 +24,8 @@ export default async function ContactPage({ params }) {
 
   return (
     <>
+      <JsonLd data={localBusinessSchema(t)} />
+
       <Container className="pt-16 pb-24 md:pt-20 md:pb-32">
         <h1 className="text-center">{t.contact.title}</h1>
 

@@ -2,7 +2,7 @@ import CtaBand from '@/components/home/CtaBand'
 import TestimonialsSlider from '@/components/home/TestimonialsSlider'
 import Container from '@/components/layout/Container'
 import { getDictionary } from '@/i18n'
-import { alternatesFor } from '@/i18n/config'
+import { pageMetadata } from '@/i18n/metadata'
 import { getFeaturedTestimonials } from '@/lib/queries'
 
 // ISR: paginile publice se regenerează la 5 minute după prima cerere care le găsește expirate.
@@ -11,11 +11,7 @@ export const revalidate = 300
 export async function generateMetadata({ params }) {
   const { lang } = await params
   const t = getDictionary(lang)
-  return {
-    title: t.info.metaTitle,
-    description: t.info.metaDescription,
-    alternates: alternatesFor(lang, '/recenzii'),
-  }
+  return pageMetadata(lang, '/recenzii', { title: t.info.metaTitle, description: t.info.metaDescription })
 }
 
 /** „Recenzii” (fostă „Info”, redenumită la cererea studioului), editate din panou. */

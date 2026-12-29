@@ -17,7 +17,6 @@ const STATIC_ROUTES = [
 export default async function sitemap() {
   const siteUrl = getSiteUrl()
   const [projects, categories] = await Promise.all([getProjectSlugs(), getCategories()])
-  const now = new Date()
 
   const routes = [
     ...STATIC_ROUTES,
@@ -29,17 +28,21 @@ export default async function sitemap() {
     ...projects.map((project) => ({
       path: `/portofoliu/${project.slug}`,
       lastModified: project.updatedAt,
+      // Fotografiile ajung astfel și în Google Imagini.
+      images: [...new Set([project.coverImage, ...project.images])].map((src) => new URL(src, siteUrl).href.replaceAll('&', '&amp;')),
       priority: 0.7,
       changeFrequency: 'monthly',
     })),
   ]
 
   // Fiecare pagină o dată pe limbă, cu legătura spre varianta celeilalte limbi.
-  return routes.flatMap(({ path, lastModified, priority, changeFrequency }) => {
+  return routes.flatMap(({ path, lastModified, images, priority, changeFrequency }) => {
     const languages = Object.fromEntries(LOCALES.map((lang) => [lang, `${siteUrl}${localePath(lang, path)}`]))
     return LOCALES.map((lang) => ({
       url: languages[lang],
-      lastModified: lastModified ?? now,
+      // Doar unde știm data reală: una mereu „azi” îl învață pe Google s-o ignore.
+      lastModified,
+      images,
       changeFrequency,
       priority,
       alternates: { languages },

@@ -136,7 +136,7 @@ export async function getProjectSlugs() {
       prisma.project.findMany({
         where: { published: true, category: { is: { published: true } } },
         orderBy: { order: 'asc' },
-        select: { slug: true, updatedAt: true },
+        select: { slug: true, updatedAt: true, coverImage: true, images: true },
       }),
     () => {
       const publishedSlugs = fallback.categories
@@ -144,7 +144,7 @@ export async function getProjectSlugs() {
         .map((cat) => cat.slug)
       return fallback.projects
         .filter((project) => publishedSlugs.includes(project.category.slug))
-        .map(({ slug, updatedAt }) => ({ slug, updatedAt }))
+        .map(({ slug, updatedAt, coverImage, images }) => ({ slug, updatedAt, coverImage, images }))
     }
   )
 }
