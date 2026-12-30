@@ -23,7 +23,7 @@ const ro = {
   ...roClient,
 
   meta: {
-    title: `Decor nunți, cumetrii și evenimente în Chișinău | ${siteConfig.name}`,
+    title: `${siteConfig.name} - decor pentru evenimente`,
     description: `Studio de decor în Chișinău: design floral și decor pentru nunți, cumetrii, aniversări și cereri în căsătorie, în toată Moldova. Cere o ofertă: ${siteConfig.phone}.`,
     locale: 'ro_MD',
     country: 'Republica Moldova',
